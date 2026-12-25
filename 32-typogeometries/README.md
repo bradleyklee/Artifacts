@@ -48,7 +48,8 @@ There are 28 orders with all target vertices distinguished. In the quotient forg
 - `ldraw/`: 66 original definitions, with original license headers and attribution notice.
 - `fonts/`: DejaVu and Playfair Display, including their third-party notices.
 - `construction.ipynb`: new executable demonstration notebook for this artifact, not an original transcript.
-- `REVIEW.md`: disposition of independent review. The original Claude draft Lean file was unavailable.
+- `REVIEW.md`: disposition of independent review.
+- `FromClaude/`: Claude’s original pasted comment and the unmodified, uncompiled Lean draft; its 20-word answer key was checked against our enumeration.
 
 The original pose optimization was exploratory: it rewards upward growth and compact convex hull, penalizing possible intersections and approximate center-of-mass displacement. Neither those scores nor this booklet establish physical stability.
 

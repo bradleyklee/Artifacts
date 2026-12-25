@@ -6,6 +6,6 @@ Claude reported a confusing assembly view on p. 3 and obscured marker on p. 6. T
 
 The title "Six leafs binary tree" is retained as the user's deliberate title.
 
-Claude mentioned a draft SixLeafs.lean, but its text was not supplied with the review and neither toolchain was available here. No formal Lean compilation or kernel-checked theorem is claimed.
+Claude mentioned a draft SixLeafs.lean, which was unavailable when the initial release was published. It was subsequently supplied and preserved in [FromClaude/SixLeafs.lean](FromClaude/SixLeafs.lean). The draft remains uncompiled; no formal Lean compilation or kernel-checked theorem is claimed. Its 20-word answer key was compared directly with our independently enumerated set, with no extra or missing entries.
 
-The original report was supplied by the user in conversation. This file is a disposition summary, not a verbatim reproduction of Claude's report.
+The original report was supplied by the user in conversation and is preserved in [FromClaude/Comment.md](FromClaude/Comment.md). This file is a disposition summary.
