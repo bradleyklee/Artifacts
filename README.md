@@ -353,3 +353,25 @@ packings. The artifact records the full terminal transcript, identifies missing
 geometric and statistical guarantees, and outlines independent verification 
 and a Lisp reimplementation of the Fibonacci-square/Braille construction in
 Werketron-Artifacts 01-Spirale-Fibonacci.
+
+## 31. quine-machine
+
+A consolidated lambda-calculus research extraction preserving the six-step
+literal beta-reduction quine, the SAME recognizer's 36 canonical
+quotation/distance evaluations, and an independently tested Scott-tagged
+Fibonacci controller with identity-redex export events. The artifact
+retains source, replayable traces, beta-cost measurements, and test
+results. The recognition experiment and controller are separate
+milestones; this is not a verified integration of the literal quine and
+Fibonacci controller.
+
+## 32. typogeometries
+
+Four ordered binary branch constructors, encoded by the four playing-card
+suits, are mapped to CAD and a proposed physical brick assembly. The six-leaf example has
+five branch units and exactly 20 valid suit sequences among 60 distinct
+permutations under connected-component construction. Two finite
+enumerators agree, and the artifact includes recursive construction,
+seeded compactness experiments, CAD models, a toon-rendering pipeline,
+and an illustrated building manual. Physical fit and balance remain
+experimental; no Lean kernel check is claimed.

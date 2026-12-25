@@ -1,0 +1,84 @@
+{
+  "target": [
+    1,
+    [
+      [
+        1,
+        1
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        1
+      ]
+    ]
+  ],
+  "all_words": 60,
+  "valid": 20,
+  "labelled_orders": 28,
+  "rooted_counts": [
+    3,
+    12,
+    3,
+    8,
+    2
+  ],
+  "multiplicity_histogram": {
+    "1": 12,
+    "2": 8
+  },
+  "valid_by_first": {
+    "H": [
+      "HCDSS",
+      "HCSDS"
+    ],
+    "C": [
+      "CDHSS",
+      "CDSHS",
+      "CDSSH",
+      "CHDSS",
+      "CHSDS",
+      "CSDHS",
+      "CSDSH",
+      "CSHDS"
+    ],
+    "S": [
+      "SCDHS",
+      "SCDSH",
+      "SCHDS",
+      "SDCHS",
+      "SDCSH"
+    ],
+    "D": [
+      "DCHSS",
+      "DCSHS",
+      "DCSSH",
+      "DSCHS",
+      "DSCSH"
+    ]
+  },
+  "multiplicities": {
+    "CDHSS": 2,
+    "CDSHS": 2,
+    "CDSSH": 2,
+    "CHDSS": 2,
+    "CHSDS": 1,
+    "CSDHS": 1,
+    "CSDSH": 1,
+    "CSHDS": 1,
+    "DCHSS": 2,
+    "DCSHS": 2,
+    "DCSSH": 2,
+    "DSCHS": 1,
+    "DSCSH": 1,
+    "HCDSS": 2,
+    "HCSDS": 1,
+    "SCDHS": 1,
+    "SCDSH": 1,
+    "SCHDS": 1,
+    "SDCHS": 1,
+    "SDCSH": 1
+  }
+}

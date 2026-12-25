@@ -1,0 +1,4 @@
+*.pdf binary
+*.png binary
+*.ttf binary
+ldraw/**/*.dat -text -diff
