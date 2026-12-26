@@ -1,6 +1,8 @@
 # When energy goes missing
 ## Does phase area collapse?
 
+### [Read the illustrated paper (PDF) →](paper.pdf)
+
 What happens when a spring loses mechanical energy without friction? A canonical phase-space patch keeps its area; change the ruler to `X = ωq` and it can shrink. A circle of starting conditions may become a line, not a point. The guide follows that geometry until a reader can predict which starts leave the spring with a terminal velocity, and which start-at-rest experiments can be tuned to stop.
 
 **Artifact 33 • Revision 11 • 26 December 2026.** An illustrated guide and reproducible research supplement developed by Bradley Klee with ChatGPT (Sol and Astra), with separate Claude and Astra AI reviews. The first eight pages develop the mechanics, phase geometry, I/O map, examples and exact radius reconstruction. Page 9 is an optional research appendix about a convergent correction expansion. The artifact is released for scrutiny. It has not undergone human peer review or formal verification.
@@ -25,7 +27,7 @@ Existing analyses solve much of the hard asymptotic mathematics. Our emphasis is
 
 ### Files
 
-- `paper.pdf`: nine pages, including an optional appendix; intended for beginners as well as researchers.
+- [paper.pdf](paper.pdf): nine pages, including an optional appendix; intended for beginners as well as researchers.
 - `science.json`: assumptions, claim IDs, proof sketches, page content, citations, testable results.
 - `TECHNICAL.md`: derivations, hypotheses and limits; exact eigenvalue problem, exact inverse-square test, controlled scale blocks, WKB mode mixing, late crossing bounds.
 - `figures/matrix_radius.pdf`: four-panel supplemental radius comparison.
