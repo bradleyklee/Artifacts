@@ -1,0 +1,138 @@
+{
+  "revision": 11,
+  "palette": {
+    "ink": "#1C2B2B",
+    "paper": "#F6F1E6",
+    "negative": "#B04D36",
+    "positive": "#296A83",
+    "stop": "#42774F",
+    "neutral": "#8E8676",
+    "accent": "#B38738"
+  },
+  "benchmark": {
+    "m": 1,
+    "omega0": 1,
+    "k": "exp(-0.16 t)",
+    "gamma": 0.08,
+    "R": 1,
+    "t_end": 170,
+    "note": "An illustrative benchmark, not a restriction of the theory."
+  },
+  "figures": [
+    {
+      "id": "point_line",
+      "file": "figures/point_line.svg",
+      "type": "computed",
+      "claims": [
+        "D3",
+        "H3",
+        "L4",
+        "T2",
+        "I3"
+      ],
+      "spec": "Computed twelve trajectories in physical damped and dilated aging coordinates, with aging terminal close-up."
+    },
+    {
+      "id": "area",
+      "file": "figures/area.svg",
+      "type": "computed",
+      "claims": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "spec": "Computed snapshots of transported disk at t=0,45; fixed scales within each row, tracked colored points, material boundary only."
+    },
+    {
+      "id": "split",
+      "file": "figures/split.svg",
+      "type": "computed",
+      "claims": [
+        "A3",
+        "A4",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "spec": "Singular values of dilated matrix, exact geometric mean, orientation relative to X, eta=2 threshold, late ellipse snapshots."
+    },
+    {
+      "id": "io",
+      "file": "figures/io.svg",
+      "type": "schematic exact linear projection",
+      "claims": [
+        "I1",
+        "I2",
+        "I3",
+        "I8",
+        "I9"
+      ],
+      "spec": "Fixed-time schematic: 12 starts, final velocity projection; dashed kernel and marked A/B stopping starts; separate physical stopping segment and dilated origin."
+    },
+    {
+      "id": "tuning",
+      "file": "figures/tuning.svg",
+      "type": "exact analytic example",
+      "claims": [
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8",
+        "I9"
+      ],
+      "spec": "Three different stiffness schedules across panels; three energy circles within each panel. Dashed green fixed-time kernel; green samples at intersections with each circle; dashed/dotted rest axis. Signed stationary release coefficient vs schedule parameter."
+    },
+    {
+      "id": "outlook",
+      "file": "figures/outlook.svg",
+      "type": "computed",
+      "claims": [
+        "E1",
+        "E2",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "spec": "Energy extrema and normalized eigenvalue magnitudes for exponential benchmark. Eigenvalues of generator distinguish local regimes, not finite-time semiaxes."
+    },
+    {
+      "id": "models",
+      "file": "figures/models.svg",
+      "type": "computed",
+      "claims": [
+        "T1",
+        "L7",
+        "I3"
+      ],
+      "spec": "Stretched-exponential and representative Laurent stiffness histories with matched k(10)=exp(−1), m=omega0=1. Table statistics in model_stats.json."
+    },
+    {
+      "id": "radius_reconstruction",
+      "file": "figures/radius_reconstruction.svg",
+      "type": "computed and exact schematic",
+      "claims": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "spec": "Two orthogonal unit starts 1,2 are shown in the initial circle. Their separate energies from direct propagation determine the trace, and known area fixes the determinant. Plot radii from the formula against direct SVD; rings are not fitting points."
+    },
+    {
+      "id": "volterra",
+      "file": "figures/volterra.svg",
+      "type": "computed",
+      "claims": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5"
+      ],
+      "spec": "Affine inverse-square-root reference and terminal coefficient errors by correction order; astra_checks.json holds data."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "stop_endpoint_expected": 4.519393071065972,
+  "stop_endpoint_at_t_end": 4.519393070628013,
+  "stop_endpoint_abs_error": 4.3795900239729235e-10,
+  "stop_velocity_at_t_end": 4.315189482328053e-11,
+  "max_relative_dilated_det_error": 5.672107228349432e-11,
+  "max_physical_det_error": 5.672096126119186e-11,
+  "max_axis_product_relative_error": 6.398903629190045e-11,
+  "terminal_coefficients_exact_exponential": [
+    0.16548380461475973,
+    0.1468840547004211
+  ],
+  "terminal_coefficients_numeric": [
+    0.16548380487170017,
+    0.14688405487078393
+  ],
+  "max_terminal_coefficient_error": 2.5694044114565884e-10,
+  "max_terminal_X_row": 3.883478297740569e-05,
+  "terminal_half_length": 0.22126864919145744,
+  "stop_pair_residual": 1.2650396104090242e-16,
+  "max_major_axis_increase": -3.0380059579115937e-11,
+  "max_minor_axis_increase": -2.547285171476356e-08,
+  "max_radius_reconstruction_abs_error_t_le_135": 5.64547186776565e-10
+}

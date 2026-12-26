@@ -1,0 +1,1170 @@
+{
+  "schema": "aging-spring-science/1",
+  "revision": 11,
+  "status": "Public educational/research artifact, revised after Claude AI v7 and Astra AI v10 reviews. Author requested publication. No human peer-review, formal certification, or priority claim.",
+  "title": "When energy goes missing",
+  "subtitle": "does phase area collapse?",
+  "scope": {
+    "assumptions": "One spatial degree of freedom, fixed mass m>0, Hooke force, prescribed k(t)>0, nonincreasing, no feedback or external driving. k is C^1 for differential derivations and C^2 for WKB. t≥0. Monotonicity alone does not imply k tends to zero or a finite terminal line. The model comparison includes p<1 stretched exponential continuous at release and smooth for t>0; energy is absolutely continuous and the derivative identity holds almost everywhere.",
+    "notation": "q physical displacement; p=m v canonical momentum; v=dq/dt; ω=sqrt(k/m); X=ω q is dilated displacement in velocity units. R=sqrt(2E0/m). γ is the viscous coefficient (mass/time), not a rate; g=−(dω/dt)/ω is the aging rate (1/time).",
+    "work_order_II": "Refine late physical displacements and final crossings beyond the sharp terminal-line class; compare future uniform connection approximations and establish laboratory technique separately."
+  },
+  "pages": [
+    {
+      "id": "P1",
+      "heading": "Two ways to lose energy",
+      "figure": "point_line",
+      "lead": "Friction sends every start to the same point. A weakening spring can leave different starts at different places on a line. Both lose mechanical energy. Write q for displacement, v=dq/dt, p=mv for canonical momentum and ω=√(k/m). In aging, positive k(t) is prescribed and nonincreasing.",
+      "sections": [
+        {
+          "heading": "Ordinary viscous damping",
+          "body": "Fixed stiffness k₀. A viscous force −γv removes energy. The energy Eγ depends on γ through the motion.",
+          "equations": [
+            "D1",
+            "D2",
+            "D3"
+          ]
+        },
+        {
+          "heading": "Hamiltonian aging",
+          "body": "No friction. A changing stiffness extracts mechanical energy. Hamilton’s equations still describe the motion, but H explicitly depends on time.",
+          "equations": [
+            "H1",
+            "H2",
+            "H3"
+          ]
+        }
+      ],
+      "caption": "Computed example: m=k₀=1, γ=0.08; aging k=exp(−0.16t). Equal initial circles; equal drawn area decay. Different displacement rulers. Twelve initial phases, including the stopping pair (green); the right-hand close-up shows the end of the aging trajectories.",
+      "payoff": "Friction removes mechanical energy and physical phase area. Aging removes mechanical energy without destroying canonical phase area. The vertical line is a limit in a different coordinate system."
+    },
+    {
+      "id": "P2",
+      "heading": "Change the ruler, not the physics",
+      "figure": "area",
+      "lead": "Follow the same patch of initial conditions. The phase-space velocity field tells us how each little patch changes area. Hamiltonian aging has zero divergence; ordinary friction has negative divergence. The shrinking ruler X=ωq changes the drawn area, not the physical area.",
+      "sections": [
+        {
+          "heading": "Liouville's theorem",
+          "body": "The local fractional area rate is the divergence: ∂(dq/dt)/∂q + ∂(dp/dt)/∂p. Aging gives 0+0. Friction gives 0−γ/m. Multiplying the short-time Jacobian factors 1+dt div F gives the exact law.",
+          "equations": [
+            "L1",
+            "L2"
+          ]
+        },
+        {
+          "heading": "One disk, two measures",
+          "body": "In the new ruler X=ωq, equal-energy contours are circles. Their canonical counterparts have area 2πE/ω. That is an instantaneous contour, not the moving patch. The chain rule accounts for the changing area measure.",
+          "equations": [
+            "L3",
+            "L4",
+            "L5"
+          ]
+        },
+        {
+          "heading": "A clock can compensate for a ruler",
+          "body": "If Q=a(t)q and dτ/dt=b(t)>0, then U=dQ/dτ. The matching velocity includes the time derivative of the ruler. Choosing b=a² preserves area in (Q,mU); a time-only clock alone does not change the flow map.",
+          "equations": [
+            "L6"
+          ]
+        }
+      ],
+      "caption": "One transported disk, shown initially and late. Both panels within each row use fixed scales; canonical axes have unequal scales. The marked dots follow the same initial states. Shading is the material patch, not the instantaneous equal-energy region.",
+      "payoff": "The drawn area tends to zero exactly when k tends to zero. Its equivalent circular radius rA is exact. The actual patch can still have two unequal radii."
+    },
+    {
+      "id": "P3",
+      "heading": "One radius becomes two",
+      "figure": "split",
+      "lead": "While the spring turns quickly compared with how fast it ages, both axes take turns being squeezed. When turning falls behind, one axis can stay near vertical and escape most of the squeezing.",
+      "sections": [
+        {
+          "heading": "An exact damping analogy",
+          "body": "Aging compresses X but not v directly. Change to the phase clock τ=∫ω dt and rotate the axes: (y,u)=(v,−X). This exactly gives a damped oscillator with changing damping η, not constant damping.",
+          "equations": [
+            "A1",
+            "A2"
+          ]
+        },
+        {
+          "heading": "Fast rotation: the WKB picture",
+          "body": "The single-radius picture works while the spring swings many times before its frequency changes much. If η is small with controlled variation, rapid rotation averages cos²θ to 1/2. WKB then predicts approximately circular inspiral.",
+          "equations": [
+            "A3",
+            "A4"
+          ]
+        },
+        {
+          "heading": "Slow rotation: the ellipse picture",
+          "body": "The radii L and S have exact product rA². The long axis is squeezed at rate g cos²α (α is its angle from X). A finite integral of this rate leaves L positive. Then S is proportional to ω.",
+          "equations": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      ],
+      "caption": "Computed exponential example. At first the two radii track the geometric mean. Here the major axis becomes vertical and survives because its remaining compression is integrable. Dashed rA is always the exact geometric mean.",
+      "payoff": "A circular WKB picture can fail without the displacement approximation failing. The two radii have a fixed product, but not a fixed ratio. Technical note: exact axis equations S2 and WKB residual W1–W3 are retained in science.json.",
+      "threshold_caption": "η=2 permits an instant of zero angular speed, not a universal WKB failure time. Early major-axis angle swings are less meaningful because the ellipse is almost circular."
+    },
+    {
+      "id": "P4",
+      "heading": "Read the line from the circle",
+      "figure": "io",
+      "lead": "At a chosen release time t=0, fix the entire future stiffness schedule. Each start on the energy circle maps to a final velocity. The vertical segment is an output map, not a trajectory. R=√(2E₀/m).",
+      "sections": [
+        {
+          "heading": "Exactly when a nonzero line is possible",
+          "body": "The finite first moment below is necessary and sufficient for some nonzero finite terminal velocity (see Long, Paper III). Energy bounds |v|, |q| grows at most linearly, and acceleration is integrable. Monotonicity gives tω→0.",
+          "equations": [
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "heading": "Two numbers determine the map",
+          "body": "The solution h→1 encodes the stiffness history. Its Wronskian gives a and b, which cannot both vanish. It selects a time-dependent stopping line, not a fixed trajectory.",
+          "equations": [
+            "T3",
+            "T5"
+          ]
+        },
+        {
+          "heading": "One input circle, two kinds of output",
+          "body": "Put c=(a/ω₀,b), C=|c|>0. All nonzero starts on the green line approach finite nonzero physical positions in this class. The two stopping inputs on the circle give equal and opposite q∞. Increasing R scales both terminal lengths, not the angle.",
+          "equations": [
+            "I1",
+            "I2",
+            "I3",
+            "I9"
+          ]
+        }
+      ],
+      "caption": "Twelve starts at one time illustrate a continuous projection. Each interior speed has two phases; each extreme has one. Green starts A and B have zero terminal velocity and distinct physical endpoints, both hidden at the dilated origin.",
+      "payoff": "The entire green diameter maps to the dilated origin, but to a physical segment of stationary endpoints. Other starts escape ballistically. Stopping means approaching rest, not remaining at rest from a finite time."
+    },
+    {
+      "id": "P5",
+      "heading": "Tune the schedule, not the energy",
+      "figure": "tuning",
+      "lead": "In the finite-line class, use the same future stiffness schedule from each release. Tune it so a=0. Every displacement released from rest then approaches a finite resting position, regardless of energy. Launches with nonzero velocity need not stop.",
+      "sections": [
+        {
+          "heading": "Choose when the schedule begins to age",
+          "body": "Hold k fixed for a duration P after release, then run the same aging law. The circle rotates clockwise by ω₀P; the stopping diameter rotates back by that angle. C is unchanged. A tuned hold exists in every half-open interval of length π/ω₀.",
+          "equations": [
+            "I4",
+            "I5"
+          ]
+        },
+        {
+          "heading": "A simple family to test",
+          "body": "For k=k₀(1+t/T)⁻⁴, tune s=ω₀T to the first positive root of tan s=s (4.493…). Then b≈−0.217234. A rest release ends at q∞≈−4.60334q₀; an intentional launch gives v∞≈−0.217234v₀.",
+          "equations": [
+            "I6",
+            "I7"
+          ]
+        },
+        {
+          "heading": "The stopping line belongs to a time slice",
+          "body": "The green line is a set of starts at ONE time. Later starts in an already aging spring generally change its angle. Reset the schedule before each run. At a tuned pre-hold, a timing offset δP produces the residual speed below for a rest release.",
+          "equations": [
+            "I8",
+            "I10"
+          ]
+        }
+      ],
+      "caption": "Each panel has one history and three energy circles. Across panels the inverse-fourth schedule changes. Dashed green selects stopping starts; dots mark those on each circle. Gold highlights the tuned history. Bottom: the release coefficient crosses zero as the schedule changes.",
+      "payoff": "Test several rest-release amplitudes and one intentional launch. Allow travel to the predicted physical endpoint. A small residual speed eventually causes drift; a single instant of zero velocity is not stopping. Use the tail estimate T9 in the notes.",
+      "error_caption": "Certified velocity error ≤ [D²|v(T)| + ID|q(T)|]/(1−D).",
+      "attribution_caption": "Prior work: Strogatz, aging-spring lecture 24; C. D. Long, Resonance statistics for aging oscillators (2026), bounded-solution directions and resonance quantization. Classical Liouville, WKB and linear ODE theory. No priority claim."
+    },
+    {
+      "id": "P6",
+      "heading": "Compare the stiffness laws",
+      "figure": "models",
+      "lead": "Match every plotted law at k(0)=1 and k(10)=e⁻¹ in units with m=ω₀=1. Compare not just a decay rate, but how much oscillation remains and how strongly the final line responds to initial phase. These are examples, not restrictions on k(t).",
+      "caption": "Left: Strogatz’s stretched exponential family, k=exp[−(t/10)ᵖ]. Right: representative Laurent tails k=(1+t/Tₙ)⁻ⁿ, with Tₙ=10/(exp(1/n)−1). The dotted guides match one stiffness value and time, not the whole history.",
+      "sections": [
+        {
+          "heading": "Inputs and observable outputs",
+          "body": "Φ∞=∫ω dt is the total phase budget in radians; it is not an exact zero count. C is the terminal half-length per unit initial radius; cₓ=v∞/X₀ for stationary release. The angle is the stopping diameter from X₀, modulo 180°.",
+          "equations": []
+        },
+        {
+          "heading": "What Laurent expansions tell us",
+          "body": "If the first nonzero inverse-power term of k is n≥3, the first moment is finite and the line criterion applies. A positive constant term retains area. A smooth inverse-linear tail gives point collapse; the pure inverse-square model also gives point collapse, but may escape with zero speed. More general borderline tails need care.",
+          "equations": [
+            "L7"
+          ]
+        },
+        {
+          "heading": "Beyond a linear spring",
+          "body": "All tabulated laws use the quadratic potential V=k(t)q²/2. A changing quartic restoring term is a genuinely different potential. Canonical phase area and the work identity still apply, but the circle-to-ellipse map is no longer linear.",
+          "equations": [
+            "N1"
+          ]
+        }
+      ],
+      "table_rows": [
+        [
+          "p=0.5",
+          "80.00",
+          "0.0348",
+          "+0.0174",
+          "30.0°",
+          "line"
+        ],
+        [
+          "p=1",
+          "20.00",
+          "0.1799",
+          "-0.0668",
+          "21.8°",
+          "line"
+        ],
+        [
+          "p=2",
+          "12.53",
+          "0.3730",
+          "+0.2296",
+          "142.0°",
+          "line"
+        ],
+        [
+          "n=1",
+          "∞",
+          "0.0000",
+          "+0.0000",
+          "—",
+          "point"
+        ],
+        [
+          "n=2",
+          "∞",
+          "0.0000",
+          "+0.0000",
+          "—",
+          "point"
+        ],
+        [
+          "n=3",
+          "50.55",
+          "0.0045",
+          "+0.0040",
+          "62.4°",
+          "line"
+        ],
+        [
+          "n=4",
+          "35.21",
+          "0.0280",
+          "-0.0221",
+          "127.9°",
+          "line"
+        ]
+      ],
+      "payoff": "The monotone constraint alone permits different outcomes. Measure or prescribe the full stiffness history before predicting an angle. A zero-speed escape is not the same as bounded stopping."
+    },
+    {
+      "id": "P7",
+      "heading": "Two energies reveal both radii",
+      "figure": "radius_reconstruction",
+      "lead": "The collapsing area fixes the product of the two principal radii; two orthogonal equal-energy starts give their sum of squares. Thus radius splitting can be reconstructed exactly at every finite time, without fitting functions or choosing a special law.",
+      "caption": "Exponential benchmark, same as pages 1–3. Take two starts 90° apart on the initial circle. Lines show singular-value radii; rings reconstruct them using just those two energies and the stiffness. This is a consistency check, not independent lab data.",
+      "sections": [
+        {
+          "heading": "Two experiments, one area law",
+          "body": "Start 1 at rest; start 2 at the origin with matching kinetic energy. Their mean energy equals the mean over the initial circle. Ead is the exact area reference and circular WKB prediction.",
+          "equations": [
+            "R1"
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "body": "The energy is a quadratic form. Its two extremal values have known sum (trace) and product (determinant). The eigenvalue equation is a quadratic; the answer is exact.",
+          "equations": [
+            "R2"
+          ]
+        },
+        {
+          "heading": "A known measure of nonadiabaticity",
+          "body": "The scalar Q* is Husimi’s nonadiabaticity parameter: 1 for a circle, larger for a split ellipse. N is the transfer matrix after removal of the common area scale (page 8). In the finite-first-moment class Q* grows enough to leave a nonzero long radius.",
+          "equations": [
+            "R3",
+            "R4"
+          ]
+        }
+      ],
+      "payoff": "The reconstruction is exact, not a general closed-form solution for k(t). The signed stopping angle still requires the oriented input/output map. These formulas connect to established oscillator theory.",
+      "references": "The prior literature directly supports this geometry:",
+      "links": [
+        {
+          "label": "Husimi (1953) · original parametric oscillator method",
+          "url": "https://doi.org/10.1143/ptp/9.4.381"
+        },
+        {
+          "label": "Deffner & Lutz (2008) · Q* from fundamental solutions, Eq. 15",
+          "url": "https://doi.org/10.1103/PhysRevE.77.021128"
+        },
+        {
+          "label": "Robnik & Romanovski (2006) · classical energy spread and WKB",
+          "url": "https://arxiv.org/abs/nlin/0608004"
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "heading": "From rotation to squeezing",
+      "figure": "outlook",
+      "lead": "For predicting radii from a specified stiffness schedule rather than measuring them, propagate a matrix. Remove the known area contraction first. This exposes the rotation-to-squeezing transition and connects directly to earlier oscillator theory.",
+      "caption": "Exponential benchmark. Left: the two energy extrema. Right: local generator eigenvalue magnitude |λ|/(ω+g/2), imaginary before η=2 and real after. Local spectrum differs from accumulated shape.",
+      "sections": [
+        {
+          "heading": "Remove the known area loss",
+          "body": "M maps initial (X,v) to current (X,v). Because its determinant is known, normalize to N. Its accumulated shape has unit determinant: the two radii are set by eigenvalues of NNᵀ.",
+          "equations": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "heading": "The local generator",
+          "body": "J is the clockwise quarter-turn; D=diag(1,−1). With g=−ω′/ω, the normalized evolution separates rotational and compressive effects.",
+          "equations": [
+            "M3",
+            "M4"
+          ]
+        },
+        {
+          "heading": "The transition is not the terminal answer",
+          "body": "At η=2 the local eigenvalues go from imaginary to real. For variable η the generators need not commute. A constant η inverse-square schedule can split the radii and still collapse to a point.",
+          "equations": []
+        },
+        {
+          "heading": "A testable connection problem",
+          "body": "Compose matrix blocks to retain phase and area. In the exponential example 106 blocks predict L∞/R=0.221165 (exact 0.221269). A naive integral of the growing eigenvalue misses about 24% in the slow-exponential limit.",
+          "equations": [
+            "M5"
+          ]
+        }
+      ],
+      "payoff": "Integrating the local eigenvalues misses part of the connection. The optional research appendix gives a convergent correction series that predicts the full terminal velocity row. A uniform slow-aging approximation and its efficiency remain open.",
+      "references": "Research connections and further reading:",
+      "links": [
+        {
+          "label": "Uzdin et al. (2013) · normalized moment system, critical spectrum, damping analogy",
+          "url": "https://doi.org/10.1103/PhysRevA.88.022505"
+        },
+        {
+          "label": "Robnik & Romanovski (2006) · WKB transition matrix and classical ensemble",
+          "url": "https://arxiv.org/abs/nlin/0608004"
+        },
+        {
+          "label": "Long · aging oscillator manuscript collection and terminal-velocity theory",
+          "url": "https://github.com/long-mathematics/aging-oscillators"
+        },
+        {
+          "label": "Leander · perturbative RG and matching for the aging spring",
+          "url": "https://github.com/coreyman317/aging-spring/blob/main/aging-spring.txt"
+        }
+      ]
+    },
+    {
+      "id": "P9",
+      "heading": "Research appendix: sum the corrections",
+      "figure": "volterra",
+      "lead": "Can the radius split be predicted to all orders? Expand about a reference built from exact WKB segments. The correction series converges for finite-first-moment schedules; its parameter is stiffness mismatch, not the usual slow-aging parameter.",
+      "caption": "Exponential benchmark, ω₀=m=R=1. Left: interpolate inverse square root of frequency to build the reference. Right: observed error in both terminal coefficients and the analytic truncation-plus-tail bound. Floating-point errors are outside the bound.",
+      "sections": [
+        {
+          "heading": "An exactly soluble reference",
+          "body": "In normalized time, write f=ω². Interpolate u=ω⁻¹/² with positive affine pieces. Join their exact waves by matching q and velocity. F is the reference stiffness per mass.",
+          "equations": [
+            "V1"
+          ]
+        },
+        {
+          "heading": "Correct the stiffness mismatch",
+          "body": "G is the reference response to a unit velocity impulse. Starting from the reference trajectory q₀, successive integrals restore the true stiffness. Add all orders for the exact motion.",
+          "equations": [
+            "V2"
+          ]
+        },
+        {
+          "heading": "A factorial error bound",
+          "body": "The energy bound controls the response kernel. Ordered integrals yield the factorial denominator. The tail adds the remaining exact acceleration. cN is the partial-sum velocity row at T.",
+          "equations": [
+            "V3",
+            "V4",
+            "V5"
+          ]
+        }
+      ],
+      "payoff": "Four corrections give a terminal vector error of about 6×10⁻¹⁰ in this benchmark. The estimate controls the long radius and stopping angle. This is classical ordered-integral perturbation around an exact WKB reference; efficiency and a uniform adiabatic/RG theory remain research questions.",
+      "references": "Method and precedent (derivation and code included in artifact):",
+      "links": [
+        {
+          "label": "Baake & Schlägel · The Peano–Baker series (2011)",
+          "url": "https://arxiv.org/abs/1011.1775"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "D1",
+      "tex": "\\frac{dq}{dt}=\\frac{p}{m},\\qquad \\frac{dp}{dt}=-k_0q-\\gamma\\frac{p}{m}",
+      "basis": "Newton and Hooke plus viscous force",
+      "proof": "p=mv and m dv/dt=−k0 q−γv."
+    },
+    {
+      "id": "D2",
+      "tex": "E_\\gamma(t)=\\frac{p_\\gamma(t)^2}{2m}+\\frac{k_0q_\\gamma(t)^2}{2}",
+      "basis": "mechanical energy"
+    },
+    {
+      "id": "D3",
+      "tex": "\\frac{dE_\\gamma}{dt}=-\\gamma v^2",
+      "basis": "chain rule",
+      "depends": [
+        "D1",
+        "D2"
+      ],
+      "proof": "dE/dt=v dp/dt+k0 q dq/dt; restoring terms cancel."
+    },
+    {
+      "id": "H1",
+      "tex": "H(q,p,t)=\\frac{p^2}{2m}+\\frac{k(t)q^2}{2}",
+      "basis": "Hamiltonian mechanics"
+    },
+    {
+      "id": "H2",
+      "tex": "\\frac{dq}{dt}=\\frac{\\partial H}{\\partial p},\\qquad \\frac{dp}{dt}=-\\frac{\\partial H}{\\partial q}",
+      "basis": "Hamilton's equations",
+      "depends": [
+        "H1"
+      ]
+    },
+    {
+      "id": "H3",
+      "tex": "\\frac{dE}{dt}=\\frac{\\partial H}{\\partial t}=\\frac{q^2}{2}\\frac{dk}{dt}\\leq 0",
+      "basis": "chain rule and Hamilton cancellation",
+      "depends": [
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "id": "L1",
+      "tex": "\\frac{dJ}{dt}=J\\,\\mathrm{div}F,\\qquad J(0)=1",
+      "basis": "Jacobian determinant differentiation",
+      "proof": "DΦ'=DF(Φ,t)DΦ and Jacobi's formula. Hence J=exp(∫div F dt)."
+    },
+    {
+      "id": "L2",
+      "tex": "\\frac{A_{qp}(t)}{A_{qp}(0)}=1\\;\\;\\mathrm{(aging)},\\qquad e^{-\\gamma t/m}\\;\\;\\mathrm{(damping)}",
+      "basis": "Liouville / linear flow",
+      "depends": [
+        "D1",
+        "H2",
+        "L1"
+      ],
+      "proof": "div F=∂q'/∂q+∂p'/∂p = 0 for aging and −γ/m for ordinary damping."
+    },
+    {
+      "id": "L3",
+      "tex": "X=\\omega q,\\quad v=p/m,\\quad E=\\frac{m}{2}(X^2+v^2)",
+      "basis": "coordinate dilation",
+      "depends": [
+        "H1"
+      ],
+      "proof": "ω²=k/m. det ∂(X,v)/∂(q,p)=ω/m. Instantaneous canonical isoenergy contour area is 2πE/ω."
+    },
+    {
+      "id": "L4",
+      "tex": "\\frac{A_{Xv}(t)}{A_{Xv}(0)}=\\frac{\\omega(t)}{m}\\cdot1\\cdot\\frac{m}{\\omega_0}=\\frac{\\omega(t)}{\\omega_0}",
+      "basis": "chain rule of Jacobians",
+      "depends": [
+        "L2",
+        "L3"
+      ]
+    },
+    {
+      "id": "L5",
+      "tex": "r_A=\\sqrt{A_{Xv}/\\pi}=R\\sqrt{\\omega/\\omega_0}=R(k/k_0)^{1/4}",
+      "basis": "equivalent-area radius",
+      "depends": [
+        "L4"
+      ]
+    },
+    {
+      "id": "L6",
+      "tex": "U=\\frac{av+q\\,da/dt}{b},\\qquad \\det\\frac{\\partial(Q,U)}{\\partial(q,v)}=\\frac{a^2}{b}",
+      "basis": "chain rule",
+      "proof": "Jacobian rows (a,0),(a'/b,a/b); b=a² gives unit determinant. With P=mU the same ratio holds in canonical coordinates. Example a=sqrt(ω/ω0), b=ω/ω0."
+    },
+    {
+      "id": "A1",
+      "tex": "g=-\\frac{1}{\\omega}\\frac{d\\omega}{dt},\\quad \\frac{dX}{dt}=\\omega v-gX,\\quad \\frac{dv}{dt}=-\\omega X",
+      "basis": "differentiating dilation",
+      "depends": [
+        "L3",
+        "H2"
+      ]
+    },
+    {
+      "id": "A2",
+      "tex": "\\frac{dy}{d\\tau}=u,\\quad \\frac{du}{d\\tau}=-y-\\eta u,\\quad \\eta=g/\\omega",
+      "basis": "phase clock and quarter-turn",
+      "depends": [
+        "A1"
+      ],
+      "proof": "dτ/dt=ω, y=v, u=−X. Damping schedule is prescribed by k, possibly finite τ domain."
+    },
+    {
+      "id": "A3",
+      "tex": "\\frac{d\\log r}{dt}=-g\\cos^2\\theta,\\quad \\frac{d\\theta}{dt}=-\\omega+\\frac{g}{2}\\sin(2\\theta)",
+      "basis": "polar decomposition X=r cosθ,v=r sinθ",
+      "depends": [
+        "A1"
+      ],
+      "proof": "Take scalar and skew products of z with z'. For η<2, θ strictly decreases; η≥2 does not prove trapping."
+    },
+    {
+      "id": "A4",
+      "tex": "\\frac{E}{\\omega}\\approx\\mathrm{constant},\\qquad X-iv\\approx r_A e^{i(\\tau-\\phi)}",
+      "basis": "adiabatic averaging and leading WKB",
+      "depends": [
+        "A3",
+        "L5"
+      ],
+      "hypotheses": "Smooth slow aging, locally η≪1 and small WKB residual, initial phase φ defined by (X0,v0)=R(cosφ,sinφ); cumulative error must be controlled. Not exact."
+    },
+    {
+      "id": "W1",
+      "tex": "\\frac{d^2 Q}{d\\tau^2}+(1+\\mathcal{R})Q=0,\\qquad Q=\\sqrt{\\omega}q",
+      "basis": "Liouville-Green / WKB substitution",
+      "depends": [
+        "H2"
+      ],
+      "proof": "With τ=∫ω dt, Rcal=3(ω')²/(4ω⁴)−ω''/(2ω³). v=√ω(dQ/dτ+ηQ/2). A small residual and velocity shear, and cumulative phase/error control, are necessary for the circular approximation. For ω∝(t+T)^−2, residual is zero but shear can be large; exact displacement WKB does not imply circular geometry."
+    },
+    {
+      "id": "W2",
+      "tex": "\\mathcal{R}=\\frac{3(d\\omega/dt)^2}{4\\omega^4}-\\frac{d^2\\omega/dt^2}{2\\omega^3}",
+      "basis": "direct WKB substitution",
+      "depends": [
+        "W1"
+      ],
+      "proof": "Using q=Q/√ω, dq/dt=√ω(dQ/dτ+ηQ/2); differentiate again; cross terms cancel. Uniform WKB needs integrated residual control as well as small local shear."
+    },
+    {
+      "id": "S1",
+      "tex": "LS=r_A^2,\\qquad L\\geq S",
+      "basis": "linear algebra + Liouville",
+      "depends": [
+        "L5"
+      ],
+      "proof": "M maps z0 to z; det M=ω/ω0>0, principal semiaxes R times singular values. σ=1/2 log(L/S). Define σ=1/2 log(L/S); then L=rA exp(σ) and S=rA exp(−σ)."
+    },
+    {
+      "id": "S2",
+      "tex": "\\frac{d\\log L}{dt}=-g\\cos^2\\alpha,\\quad \\frac{d\\log S}{dt}=-g\\sin^2\\alpha",
+      "basis": "eigenvalue differentiation",
+      "depends": [
+        "A1",
+        "S1"
+      ],
+      "proof": "M'=BM with B=[[-g,ω],[-ω,0]], G=MMᵀ, G'=BG+GBᵀ. For a simple eigenvalue λ and unit eigenvector e, λ'=2λ eᵀ B e. At equal eigenvalues use G equation. Both singular values are nonincreasing by contraction. α rate = −ω+(g/2)coth(2σ)sin(2α); σ'=−g cos(2α)/2 when σ>0."
+    },
+    {
+      "id": "S3",
+      "tex": "L\\to L_\\infty>0\\quad\\Longrightarrow\\quad S\\sim\\frac{R^2\\omega}{\\omega_0 L_\\infty}",
+      "basis": "exact product + limit",
+      "depends": [
+        "S1"
+      ]
+    },
+    {
+      "id": "T1",
+      "tex": "\\int_0^\\infty t\\,\\omega(t)^2\\,dt<\\infty",
+      "basis": "sharp criterion for existence of a finite nonzero terminal velocity under the scalar assumptions; Long Paper III, Thm A.1 and scalar consequence",
+      "proof": "Sufficiency is T2–T5. Necessity: if v→v∞≠0, then q/t→v∞. Eventually q has constant sign and |q|≥t|v∞|/2, so v′=−ω²q has constant sign. Since v converges, ∫ω²|q|dt is finite on the tail, hence ∫tω²dt is finite."
+    },
+    {
+      "id": "T2",
+      "tex": "v\\to v_\\infty,\\qquad q/t\\to v_\\infty,\\qquad X=\\omega q\\to0",
+      "basis": "energy bound and integrability",
+      "depends": [
+        "H3",
+        "T1"
+      ],
+      "proof": "|v|≤R; |q|≤|q0|+Rt; ∫|v'|≤∫ω²(|q0|+Rt)<∞ (ω bounded near 0). Cesàro averaging gives q/t→v∞. Monotonicity gives ∫_{t/2}^t sω²(s)ds≥3t²ω²(t)/8 →0. Hence tω→0."
+    },
+    {
+      "id": "T3",
+      "tex": "h(t)=1-\\int_t^\\infty(s-t)\\omega(s)^2h(s)\\,ds",
+      "basis": "Volterra tail solution",
+      "depends": [
+        "T1"
+      ],
+      "proof": "For large T, tail operator K on bounded continuous functions has norm ≤D(T)<1. Solve (I+K)h=1. h→1, h'=∫_t∞ω² h; th'→0 since |th'|≤sup|h|∫_t∞sω². Differentiate again h''=−ω²h, extend using ODE."
+    },
+    {
+      "id": "T4",
+      "tex": "h v-q\\frac{dh}{dt}=\\mathrm{constant}",
+      "basis": "Wronskian",
+      "depends": [
+        "T3",
+        "H2"
+      ],
+      "proof": "Differentiate; h v'−q h''=0. h→1; q=O(t) and th'→0, so Wronskian equals v∞."
+    },
+    {
+      "id": "T5",
+      "tex": "v_\\infty=aq_0+bv_0,\\quad a=-\\frac{dh}{dt}(0),\\quad b=h(0)",
+      "basis": "evaluate Wronskian at zero",
+      "depends": [
+        "T4"
+      ],
+      "proof": "a,b cannot both be 0 by uniqueness and h∞=1. Kernel is span (h(0),h'(0)); nonzero kernel data give q∞≠0."
+    },
+    {
+      "id": "I1",
+      "tex": "c=(a/\\omega_0,b),\\quad C=|c|,\\quad v_\\infty=c\\cdot(X_0,v_0)",
+      "basis": "linear projection",
+      "depends": [
+        "T5",
+        "L3"
+      ]
+    },
+    {
+      "id": "I2",
+      "tex": "v_\\infty=RC\\cos(\\phi-\\phi_*),\\quad \\phi_*=\\mathrm{atan2}(b,a/\\omega_0)",
+      "basis": "circle parametrization",
+      "depends": [
+        "I1"
+      ]
+    },
+    {
+      "id": "I3",
+      "tex": "\\phi_{\\mathrm{stop}}=\\phi_*+\\pi/2\\; (\\mathrm{mod}\\;\\pi),\\qquad L_\\infty=RC",
+      "basis": "projection range and kernel",
+      "depends": [
+        "I2",
+        "T2"
+      ],
+      "proof": "Finite-dimensional M(t) converges to matrix [[0,0],[c_x,c_v]] by T2,T5, so image of disk is segment [−RC,RC]. Projection of circle has two preimages at interior, one each endpoint."
+    },
+    {
+      "id": "I4",
+      "tex": "v_0=0\\Longrightarrow v_\\infty=a q_0;\\quad a=0\\Longleftrightarrow\\mathrm{tuned}",
+      "basis": "restrict linear map",
+      "depends": [
+        "T5"
+      ],
+      "proof": "For any fixed base schedule satisfying T1, v∞=a q0; all rest releases stop iff a=0. For nonzero q0, a≠0 implies nonzero terminal velocity. See I5 for the pre-hold construction."
+    },
+    {
+      "id": "T6",
+      "tex": "D(T)=\\int_T^\\infty(s-T)\\omega^2ds,\\qquad I(T)=\\int_T^\\infty\\omega^2ds",
+      "basis": "Volterra norm",
+      "depends": [
+        "T3"
+      ]
+    },
+    {
+      "id": "T7",
+      "tex": "v_\\infty\\approx(1-D)v(T)-I q(T)",
+      "basis": "first Neumann term",
+      "depends": [
+        "T3",
+        "T4",
+        "T6"
+      ],
+      "proof": "For D<1, ||h−1||∞≤D/(1−D), |h(T)−(1−D)|≤D²/(1−D), |h'(T)−I|≤ID/(1−D). Absolute velocity error ≤[D²|v(T)|+ID|q(T)|]/(1−D). Volterra operator norm on bounded functions of [T,∞)."
+    },
+    {
+      "id": "T8",
+      "tex": "\\omega^2=\\frac{c_2}{(t+T)^2},\\quad q\\propto(t+T)^{(1+\\sqrt{1-4c_2})/2}\\quad(0<c_2<1/4)",
+      "basis": "Euler equation counterexample to bounded zero-velocity inference",
+      "proof": "Substitute q=(t+T)^β to obtain β(β−1)+c2=0. β+∈(1/2,1); v→0, q→∞, X→0. Pure inverse-square all solutions point-collapse, including critical log and oscillatory complex-root cases. This example is outside T1."
+    },
+    {
+      "id": "W3",
+      "tex": "\\|Y(\\tau)-R_0(\\tau-\\tau_0)Y(\\tau_0)\\|\\leq\\|Y(\\tau_0)\\|\\left(e^{\\int_{\\tau_0}^{\\tau}|\\mathcal{R}|d\\tau}-1\\right)",
+      "basis": "variation of constants and Gronwall",
+      "depends": [
+        "W1",
+        "W2"
+      ],
+      "proof": "Y=(Q,dQ/dτ). R0 is the orthogonal unit oscillator evolution. Z=R0(−(τ−τ0))Y satisfies Z′=R0^T [[0,0],[-Rcal,0]] R0 Z with operator norm |Rcal|. Integrate the Gronwall bound to obtain the estimate. Small integrated residual gives a finite-interval error bound in Y; shear and initial scaling are still required to recover X,v. Not a uniform radius-splitting approximation."
+    },
+    {
+      "id": "I5",
+      "tex": "\\frac{a_P}{\\omega_0}=\\frac{a}{\\omega_0}\\cos(\\omega_0 P)-b\\sin(\\omega_0 P)",
+      "basis": "constant-stiffness preparation rotates the projection; elementary linearity",
+      "depends": [
+        "I1",
+        "I4"
+      ],
+      "proof": "Let θ=ω0P. Initial dilated state at the end of the hold is (X0 cosθ+v0 sinθ, −X0 sinθ+v0 cosθ). Composition with c gives displayed first coefficient; second is (a/ω0)sinθ+b cosθ. Orthogonal rotation preserves C; nonzero sine/cosine combination has exactly one zero per half-open interval of length π/ω0. At a nonsmooth join, piecewise smooth positive nonincreasing k is enough for the exact map; if C¹ required, insert a smooth joining into the fixed base profile and recalibrate before prepending arbitrary hold."
+    },
+    {
+      "id": "I6",
+      "tex": "k(t)=k_0(1+t/T)^{-4},\\qquad s=\\omega_0 T",
+      "basis": "analytic test family; not an assumed aging law",
+      "depends": [
+        "T1"
+      ]
+    },
+    {
+      "id": "I7",
+      "tex": "\\frac{a}{\\omega_0}=\\frac{s\\cos s-\\sin s}{s^2},\\quad b=\\frac{\\sin s}{s}",
+      "basis": "bounded solution for inverse-fourth example",
+      "depends": [
+        "I6",
+        "T5"
+      ],
+      "proof": "Let u=1+t/T, h=u sin(s/u)/s. Direct differentiation solves h″+(ω0/u²)²h=0 and h→1. h(0)=sin s/s; h′(0)=(sin s−s cos s)/(Ts); so a/ω0=(s cos s−sin s)/s². For a=0, sin s=s cos s; no positive root with cos s=0; tan s=s. No claim of originality."
+    },
+    {
+      "id": "E1",
+      "tex": "E_+=\\frac{mL^2}{2},\\qquad E_-=\\frac{mS^2}{2}",
+      "basis": "energy extrema on a transported equal-energy circle",
+      "depends": [
+        "L3",
+        "S1"
+      ],
+      "proof": "The extremal Euclidean norms on the ellipse boundary are L and S. Energy is radial in (X,v). These are extrema across distinct initial phases."
+    },
+    {
+      "id": "E2",
+      "tex": "E_+E_-=E_0^2 k/k_0\\qquad (E_+\\to E_0C^2\\ \\mathrm{in\\ line\\ class})",
+      "basis": "area radius and sharp line limit",
+      "depends": [
+        "E1",
+        "L5",
+        "I3"
+      ],
+      "proof": "m²(LS)²/4=m²R⁴(ω/ω0)²/4=E0²k/k0; in finite-first-moment class L∞=RC so E+∞=E0 C² and E−∼E0(k/k0)/C². E+ and E− both nonincreasing; different phases contribute, not parts of one trajectory."
+    },
+    {
+      "id": "B1",
+      "tex": "\\frac{dw}{dt}=-i\\omega w-\\frac{g}{2}w^*",
+      "basis": "canonical time-dependent action scaling; exact",
+      "depends": [
+        "A1",
+        "L3"
+      ],
+      "proof": "Q=√(mω)q, P=p/√(mω), det ∂(Q,P)/∂(q,p)=1; Q′=ωP−gQ/2, P′=−ωQ+gP/2. w=(Q+iP)/√2 gives the claim. In rotating frame z=e^{iτ}w, z′=−(g/2)e^{2iτ}z*. This is a classical conjugate-mode mixing equation; the quantized oscillator gives a related Bogoliubov transformation."
+    },
+    {
+      "id": "B2",
+      "tex": "w=\\alpha w_0+\\beta w_0^*,\\quad |\\alpha|^2-|\\beta|^2=1",
+      "basis": "real linear, area-preserving flow on one complex degree of freedom",
+      "depends": [
+        "B1"
+      ],
+      "proof": "Any real-linear map of the complex plane has unique α,β; its real determinant equals |α|²−|β|². Canonical action map has determinant one between corresponding times."
+    },
+    {
+      "id": "B3",
+      "tex": "\\frac{L}{r_A}=|\\alpha|+|\\beta|,\\quad \\frac{S}{r_A}=|\\alpha|-|\\beta|",
+      "basis": "max/min of the conjugate-mode transformation",
+      "depends": [
+        "B2",
+        "L5",
+        "S1"
+      ],
+      "proof": "For |w0| constant, extremize |α e^{iφ}+β e^{−iφ}|: constructively/destructively aligned phases yield |α|±|β|. Since Q,P=√(m/ω)(X,v), converting back gives exact ellipse semiaxes ratios to rA. These factors are reciprocal by B2. This is geometrical squeezing, not evidence for quantum tunneling."
+    },
+    {
+      "id": "B4",
+      "tex": "\\frac{d\\langle H\\rangle}{dt}=\\frac12\\frac{dk}{dt}\\langle q^2\\rangle",
+      "basis": "actual quantum analogue if quantizing H=p²/(2m)+k(t)q²/2",
+      "depends": [
+        "H3"
+      ],
+      "hypotheses": "Schrödinger unitary evolution with suitable differentiability and state domains, finite moments. No dissipation or tunneling assumed.",
+      "proof": "d⟨H⟩/dt=⟨∂H/∂t⟩+(i/ℏ)⟨[H,H]⟩. This gives a well-defined energy/work analogy, not a law for fluid pressure. Ordinary WKB wave amplitudes grow near an isolated turning point in the leading fixed-flux estimate; the approximation becomes singular, so no generic pressure decrease follows."
+    },
+    {
+      "id": "T9",
+      "tex": "1-D\\leq h(T)\\leq 1-D+D^2,\\quad I(1-D)\\leq h'(T)\\leq I",
+      "basis": "alternating Volterra series; Claude review; standard estimates",
+      "depends": [
+        "T3",
+        "T6"
+      ],
+      "proof": "For D<1, Kf(t)=∫_t∞(s−t)ω²f(s)ds is positive and K1≤D on tail. Then K^{j+1}1≤D K^j1. The alternating series h=1−K1+K²1−… gives 1−K1≤h≤1−K1+K²1≤1. At T, K1=D and K²1≤D². Differentiate the integral and bound 1−D≤h(s)≤1; midpoints give |Δv∞|≤(D²|v(T)|+ID|q(T)|)/2. This sharpens the v7 error interval."
+    },
+    {
+      "id": "T10",
+      "tex": "\\frac{d}{dt}\\Big(q^2+\\frac{v^2}{\\omega^2}\\Big)=v^2\\frac{d(\\omega^{-2})}{dt}\\geq0",
+      "basis": "exact displacement envelope; Long Paper III A.3 also establishes this quantity",
+      "depends": [
+        "H2"
+      ],
+      "proof": "Differentiate and cancel restoring terms. At a rest v=0, |q|² is this nondecreasing positive quantity for nontrivial initial state. If q→0 with infinitely many zeros, between them there are rests by Rolle and |q| is bounded below, contradiction. If only finitely many zeros, eventually q has fixed sign. For q>0, q″<0; if q→0 then a negative derivative must eventually occur and persist, forcing a zero; contradiction. Same for q<0. Thus no nontrivial q→0 for positive nonincreasing C¹ k. This is a consequence of known identities, not claimed novel."
+    },
+    {
+      "id": "M1",
+      "tex": "N=\\sqrt{\\omega_0/\\omega}\\,M,\\quad \\det N=1",
+      "basis": "remove exact area change, renormalized shape matrix",
+      "depends": [
+        "L4",
+        "S1"
+      ],
+      "proof": "M is the dilated fundamental matrix with det M=ω/ω0. Scalar multiplication by sqrt(ω0/ω) gives det N=1, N has the same orientation as M."
+    },
+    {
+      "id": "M2",
+      "tex": "L,S=r_A\\sqrt{\\lambda_{\\pm}(NN^{\\mathsf{T}})}",
+      "basis": "symmetric positive-definite eigenvalue problem",
+      "depends": [
+        "M1",
+        "L5"
+      ],
+      "proof": "The eigenvalues of NNᵀ are the squared singular values of N and product one. Multiply by rA. Equivalently z=tr(NNᵀ)/2, λ±=z±sqrt(z²−1). Use λ−=1/λ+ for numerical robustness."
+    },
+    {
+      "id": "M3",
+      "tex": "\\frac{dN}{dt}=BN,\\quad B=\\omega J-\\frac{g}{2}D",
+      "basis": "differentiate the renormalized transfer",
+      "depends": [
+        "M1",
+        "A1"
+      ],
+      "proof": "J=[[0,1],[-1,0]]; D=diag(1,−1); B=[[-g/2,ω],[-ω,g/2]]. M′=(ωJ−gP_x)M, P_x=diag(1,0). Since (d/dt)ln√(ω0/ω)=g/2, B follows. In phase time B/ω has off-diagonal ±1 and diagonal ±η/2."
+    },
+    {
+      "id": "M4",
+      "tex": "B^2=(g^2/4-\\omega^2)I,\\quad \\lambda(B)=\\pm\\sqrt{g^2/4-\\omega^2}",
+      "basis": "trace-free 2×2 generator characteristic polynomial",
+      "depends": [
+        "M3"
+      ],
+      "proof": "J²=−I, D²=I and JD+DJ=0. Eigenvalues imaginary if g<2ω, real if g>2ω, coalesce at η=2. Local spectrum does not give singular values of N unless commutation/appropriate evolution controls mixing. The rescaled velocity scalar equation has another, coordinate-dependent turning point: y=v; in phase clock y″+η y′+y=0, substitute y=exp(−∫η/2)dynamics Y to obtain Y″+(1−η²/4−(dη/dτ)/2)Y=0. Exponential g const gives dη/dτ=η², hence coefficient zero at η=2/√3; no finite root of original ω²."
+    },
+    {
+      "id": "M5",
+      "tex": "N(t_j)\\approx e^{\\int_{t_{j-1}}^{t_j}B(s)ds}\\,N(t_{j-1})",
+      "basis": "block-scale transfer approximation, not perturbative RG",
+      "depends": [
+        "M3"
+      ],
+      "proof": "Traceless B means each exponential has determinant 1. Equivalently approximate M by products of exp(∫A ds) with A=ωJ−gP_x. Symmetric part of A is −gP_x≤0, thus all exact and block transfer norms ≤1. A rigorous local error bound is 1/2∫_a^b∫_a^t||[A(t),A(s)]||dsdt. Differentiate exp(F(t)), F=∫A; compare with A exp(F) using commutator integral and contractions. Sum error bounds over blocks by telescoping; singular values are 1-Lipschitz in operator norm. The coefficient commutator norm is |ω(t)g(s)−g(t)ω(s)|. See technical notes for terminal error and numerical tests. This is standard matrix exponential approximation in an area-preserving factorization, no priority claim."
+    },
+    {
+      "id": "M6",
+      "tex": "C_{\\rm local}=\\sqrt{g/(e\\omega_0)},\\qquad C\\sim\\sqrt{2g/(\\pi\\omega_0)}",
+      "basis": "test of naive instantaneous eigenvalue integral in exponential example",
+      "depends": [
+        "M4",
+        "I3"
+      ],
+      "proof": "For ω=ω0e^(−gt) and 0<g<2ω0, set σ=0 before tc=log(2ω0/g)/g, then σ=∫tc^t√(g²/4−ω²) ds. Predicted L∞/R=√(g/(2ω0)) exp((log 2−1)/2)=√(g/(eω0)). Exact exponential map c=(−J1(ω0/g),J0(ω0/g)) and large-argument Bessel asymptotics give C∼√(2g/(πω0)). Ratio sqrt(π/(2e))≈0.76017. This only disproves this particular naive prescription, not all eigenvalue or RG approximations."
+    },
+    {
+      "id": "L7",
+      "tex": "k(t)\\sim k_\\infty+\\frac{a_1}{t}+\\frac{a_2}{t^2}+\\cdots",
+      "basis": "Laurent asymptotic families, not assumption on every monotone law",
+      "depends": [
+        "T1",
+        "L4",
+        "T8"
+      ],
+      "proof": "Use the first nonzero coefficient, positive if k∞=0; n≥3 implies ∫t k/m finite; leading n=1 with controlled first/second derivatives admits WKB point collapse; n=2 pure Euler test, n=2 with full controlled Laurent correction can be studied by log-time transformation q=√t u(log t) and integrable perturbation of constant coefficient. No claim that arbitrary monotone function has Laurent expansion. Non-Laurent e.g. t^-2(log t)^−p, first moment finite iff p>1."
+    },
+    {
+      "id": "N1",
+      "tex": "V(q,t)=\\frac{k_2(t)q^2}{2}+\\frac{k_4(t)q^4}{4}",
+      "basis": "candidate nonlinear weakening potential, future investigation",
+      "depends": [
+        "H3",
+        "L1"
+      ],
+      "proof": "H=p²/2m+V, dH/dt=∂V/∂t=(q²/2)k2′+(q⁴/4)k4′≤0 if both coefficients nonincreasing. Hamiltonian divergence is zero. Nonlinear dynamics do not give a fixed matrix map on initial data; equal-energy contours no longer circles under X=ωq, and separatrix can depend on energy. Not solved here."
+    },
+    {
+      "id": "M7",
+      "tex": "z'=gd,\\quad d'=gz-2\\omega f,\\quad f'=2\\omega d",
+      "basis": "exact symmetric shape evolution; prime means physical time",
+      "depends": [
+        "M2",
+        "M3"
+      ],
+      "proof": "Let G=NN^T=[[z-d,f],[f,z+d]], then G'=BG+GB^T, with G(0)=I. Entering the entries gives the three linear equations, with initial (z,d,f)=(1,0,0). z^2-d^2-f^2=1 follows from det G=1 or differentiation. Thus L=r_A exp(arcosh(z)/2), S=r_A exp(-arcosh(z)/2). The local 3x3 eigenvalues are 0, plus/minus sqrt(g^2-4 omega^2). This evolves the true two radii, not merely instantaneous eigenvalues."
+    },
+    {
+      "id": "M8",
+      "tex": "\\omega=\\frac{\\omega_0}{1+\\eta\\omega_0 t},\\quad \\frac{L,S}{R}=e^{-\\eta\\tau/2\\,\\pm\\,\\operatorname{arsinh}(\\eta|s|/2)}",
+      "basis": "exact constant-ratio test of area-normalized matrix",
+      "depends": [
+        "M1",
+        "M3",
+        "M4",
+        "M7"
+      ],
+      "proof": "For eta>0 constant, tau=log(1+eta omega0 t)/eta, N=exp(tau K), K=J-eta D/2. With h^2=eta^2/4-1 and s=sinh(h tau)/h (s=tau for h=0, s=sin(sqrt(-h^2) tau)/sqrt(-h^2) for h^2<0), N=cI+sK. Trace(G)/2=c^2+(1+eta^2/4)s^2=1+eta^2 s^2/2. Since arcosh(1+2u^2)=2 arsinh(|u|), the radii formula follows. For eta<2 the shape factor stays bounded; eta=2 grows at most polynomially in tau; eta>2 h<eta/2, so even L decays. Every inverse-square member thus collapses to a point, even in the real-spectrum regime. In this special family local matrices commute."
+    },
+    {
+      "id": "R1",
+      "tex": "E_{\\rm ad}=E_0\\frac{\\omega}{\\omega_0},\\quad \\bar E=\\frac{E_1+E_2}{2}",
+      "basis": "two orthogonal equal-energy initial conditions; trace of quadratic form",
+      "depends": [
+        "E1",
+        "E2"
+      ],
+      "proof": "Use initial states (X,v)=R e1 and R e2, giving E_1=E0||M e1||^2 and E_2=E0||M e2||^2. Hence (E_1+E_2)/2=E0 tr(M^T M)/2, also the uniform initial phase mean because mean of u u^T over the unit circle is I/2. No need for the output states to remain orthogonal. The adiabatic reference energy is E0 omega/omega0, equal to m r_A^2/2 exactly as a reference, not necessarily the energy of a real trajectory."
+    },
+    {
+      "id": "R2",
+      "tex": "E_\\pm=\\bar E\\pm\\sqrt{\\bar E^2-E_{\\rm ad}^2}",
+      "basis": "trace and determinant of the quadratic energy form; known energy spread relation of Robnik and Romanovski (2006)",
+      "depends": [
+        "R1",
+        "E1",
+        "E2"
+      ],
+      "proof": "E_+ and E_- are the eigenvalues of E0 M^T M. Their sum is 2 bar E and their product E_ad^2 follows from the determinant fixed by canonical area and the dilation. Solve the characteristic quadratic. This is not a fitted approximation. For thin ellipses numerically use E_- = E_ad^2/E_+ instead of subtraction. Mean >= E_ad by AM-GM. This is an elementary equivalent of the prior classical energy-distribution analysis."
+    },
+    {
+      "id": "R3",
+      "tex": "Q^*=\\frac{\\bar E}{E_{\\rm ad}}=\\frac{1}{2}\\operatorname{tr}(NN^{\\mathsf{T}}),\\quad r_\\pm=r_A\\sqrt{Q^*\\pm\\sqrt{Q^{*2}-1}}",
+      "basis": "exact identity with Husimi's nonadiabaticity parameter; shape eigenproblem",
+      "depends": [
+        "M1",
+        "M2",
+        "R1",
+        "R2",
+        "L5"
+      ],
+      "proof": "Divide the trace of E0 M^T M by E_ad, or substitute the rescaling of M. To compare with Deffner and Lutz Eq. (15), use canonical displacement fundamental functions b(t),a(t) with b(0)=1,b'(0)=0,a(0)=0,a'(0)=1; M=[[omega b/omega0,omega a],[b'/omega0,a']]. Expanding tr(NN^T)/2 matches their Q*. Their X,Y are called a,b here to avoid confusion with our dilated X. This correspondence was independently rediscovered from the phase-area construction and then checked against literature; it is not novel. The eigenvalues are squared radius factors; use the stable product formula for the short radius."
+    },
+    {
+      "id": "R4",
+      "tex": "\\lim_{t\\to\\infty}\\frac{\\omega}{\\omega_0}Q^*=\\frac{C^2}{2}",
+      "basis": "terminal line class plus trace identity; finite first moment",
+      "depends": [
+        "R1",
+        "R3",
+        "T1",
+        "I3",
+        "S3"
+      ],
+      "proof": "For finite first moment M→[[0,0],c^T], so E_+→E0 C^2, E_-→0 and bar E/E0→C^2/2. By R3 this is (omega/omega0)Q*. Thus in this class Q* diverges at precisely the rate needed to leave a finite nonzero long radius. Measuring energies of the same two orthogonal starts at late time predicts C and the segment length 2RC, but the value is a limit (finite-time error requires tail control). Radii or Q* alone cannot determine the signed stopping diameter; three energy measurements including the 45-degree start can recover the symmetric input quadratic form up to overall sign of terminal c, or use two full state/velocity measurements."
+    },
+    {
+      "id": "I8",
+      "tex": "\\mathcal{L}(t)=\\{(q,v):h(t)v-h'(t)q=0\\}",
+      "basis": "moving kernel at a specified start time in the prescribed nonautonomous flow",
+      "depends": [
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "proof": "For fixed absolute stiffness schedule satisfying finite first moment, the Wronskian h(t)v(t)-h'(t)q(t) is the terminal velocity for any state posed at time t. Thus the nonzero coefficient row defines a line at each t. The line is carried to future lines by the evolution; at a fixed time, it is a set of initial states, not a trajectory or fixed phase-space separatrix. In dilated coordinates substitute q=X/omega(t). At a later absolute release time, the rest axis is a kernel iff h'(t)=0; merely delaying release does not in general preserve tuning. If instead the entire stiffness history is restarted relative to the release, the initial map is the same. In a constant-stiffness pre-hold the line rotates; this is not the same as starting later along an unchanged absolute schedule."
+    },
+    {
+      "id": "I9",
+      "tex": "v_\\infty=0,\\quad X_\\infty=0,\\quad |q_\\infty|=\\frac{R}{\\omega_0 C}",
+      "basis": "kernel scale and normalized bounded solution",
+      "depends": [
+        "T3",
+        "T4",
+        "T5",
+        "I1",
+        "I3"
+      ],
+      "proof": "At the two stopping inputs on a circle of radius R in (X0,v0), initial vector is ±R(omega0 h(0),h'(0))/norm(omega0 h(0),h'(0)). The norm equals omega0 C by T5. Wronskian zero implies q(t)=lambda h(t), with lambda=±R/(omega0 C), hence q∞=lambda. For every nonzero start on the infinite green line, q∞ is finite nonzero, v∞=0, X∞=0; the origin alone remains identically zero. The stopping diameter of the filled disk maps to the entire physical segment [−R/(omega0 C),R/(omega0 C)] at v=0, but to one point in dilated coordinates. At finite t, positive k means any nonzero stationary state has nonzero acceleration, so stopping here is asymptotic, not permanent rest in finite time. The formula applies only in the finite-first-moment class; elsewhere v∞=0 need not imply bounded q. This is a direct consequence of the known Wronskian projection and not a priority claim."
+    },
+    {
+      "id": "I10",
+      "tex": "|v_\\infty|=C|X_0|\\,|\\sin(\\omega_0\\delta P)|",
+      "basis": "Astra review: pre-hold tolerance",
+      "depends": [
+        "I4",
+        "I5"
+      ],
+      "proof": "At the tuned hold the first component is zero and the second is ±C. A further rotation by ω₀δP produces first component ±C sin(ω₀δP), giving the formula for rest release. Applies to a fixed base schedule with constant stiffness during the hold."
+    },
+    {
+      "id": "V1",
+      "tex": "F=u^{-4},\\quad q=u\\exp\\!\\left(\\pm i\\int u^{-2}dt\\right)",
+      "basis": "exact WKB reference, normalized time",
+      "depends": [
+        "W1",
+        "W2"
+      ],
+      "proof": "In units ω₀=1, choose u>0 piecewise affine and nondecreasing with u(0)=1. Differentiation gives q″+u⁻⁴ q=u″ exp(±i∫u⁻²dt)=0 within each cell. Match physical q and v at joins, including derivative of u. Rising affine tail ensures finite first moment; free tail is also allowed for reference only."
+    },
+    {
+      "id": "V2",
+      "tex": "q_{n+1}(t)=-\\int_0^t G(t,s)[f(s)-F(s)]q_n(s)\\,ds",
+      "basis": "Volterra perturbation about reference",
+      "depends": [
+        "V1"
+      ],
+      "proof": "f=ω², G is reference displacement from unit velocity impulse at s. Variation of constants gives q=q₀+Kq, with q₀ the reference motion (index, not initial displacement). Iteration yields q=Σq_n."
+    },
+    {
+      "id": "V3",
+      "tex": "B(T)=\\int_0^T(1+t)|f-F|\\,dt",
+      "basis": "weighted stiffness mismatch",
+      "depends": [
+        "V2"
+      ],
+      "proof": "Reference and target nonincreasing, energy gives |q(t)|≤1+t for unit initial vector and |∂_tG|≤1, |G|≤t−s. Both first moments finite implies B(∞)<∞."
+    },
+    {
+      "id": "V4",
+      "tex": "\\|c-c_N\\|\\leq\\frac{B(T)^{N+1}}{(N+1)!}+\\int_T^\\infty(1+t)f\\,dt",
+      "basis": "ordered simplex truncation + tail",
+      "depends": [
+        "V2",
+        "V3",
+        "T1",
+        "I1"
+      ],
+      "proof": "Here c_N is the row of velocity at T after retaining orders 0…N. Remainder is K^{N+1}q. Differentiate the outermost G; bound inner G/(1+t)≤1 and |q|/(1+t)≤1. Integrate ordered simplex to obtain B(T)^{N+1}/(N+1)!, then bound exact acceleration beyond T. At infinity omit tail and use B(∞). Applies to normalized units, analytic error excludes numerical integration and quadrature."
+    },
+    {
+      "id": "V5",
+      "tex": "|L_\\infty-R\\|c_N\\||\\leq R\\epsilon",
+      "basis": "norm Lipschitz and orientation",
+      "depends": [
+        "V4",
+        "I3",
+        "S3"
+      ],
+      "proof": "ε is RHS of V4. By reverse triangle inequality long radius error ≤Rε. If ε<||c_N||, angle error ≤arcsin(ε/||c_N||). S asymptotic from exact area product. This does not prove uniform convergence of a conventional slow-time WKB expansion."
+    }
+  ],
+  "tail_families": [
+    {
+      "label": "Positive limiting stiffness",
+      "condition": "k∞>0",
+      "result": "No area collapse. Material ellipse area has a positive limit. Infinite oscillation for nontrivial solutions can follow from bounded positive frequency; not needed here."
+    },
+    {
+      "label": "Slow smooth Laurent tail",
+      "condition": "k/m ~ c₁/t; controlled derivatives",
+      "result": "η→0 and WKB residual is integrable in phase time; both normalized axes tend to zero. The exact leading law is illustrative.",
+      "hypotheses": "ω²=c₁/t+O(t⁻²), with first and second derivatives of the remainder O(t⁻³) and O(t⁻⁴), c₁>0. These imply η=O(t⁻¹/²), WKB residual O(t⁻¹); ∫|Rcal|dτ finite.",
+      "proof": "In W1 write the first-order state (Q,dQ/dτ). Variation of constants in the rotating frame gives its norm bounded by initial norm times exp(∫|Rcal|dτ), since the perturbation matrix norm is |Rcal|. Reconstruct (X,v)=√ω(Q,dQ/dτ+ηQ/2), which tends to zero uniformly on bounded initial sets."
+    },
+    {
+      "label": "Inverse-square boundary",
+      "condition": "k/m = c₂/(t+T)²",
+      "result": "All dilated states go to the point. Threshold c₂=1/4 distinguishes oscillatory log-time from power/log motion. Zero velocity can coexist with unbounded q. More general borderline tails need analysis.",
+      "proof": "Euler roots β=(1±√(1−4c₂))/2. For c₂>0 both real parts <1 (complex roots have real part 1/2); repeated root adds log. Hence v and X vanish for every solution. For c₂>1/4 q has oscillatory log phase; otherwise power/log combinations."
+    },
+    {
+      "label": "Rapid tail",
+      "condition": "∫ t k(t)/m dt finite",
+      "result": "Line limit and exact projection; any monotone tail O(t^−3), exponential, and Laurent leading inverse power ≥3 qualify."
+    },
+    {
+      "label": "Arbitrary monotone k",
+      "condition": "No further asymptotic assumptions",
+      "result": "Area law always exact. Neither the finite line nor a universal point-vs-line dichotomy is asserted. Phase-targeted rapid stiffness drops can spoil adiabatic averaging."
+    }
+  ],
+  "open_questions": [
+    "Compare the convergent reference-mismatch expansion (V1–V5) with direct transfer and Long/Leander connection formulas. Determine efficiency and uniform slow-aging error bounds; ordinary WKB all-orders convergence remains open.",
+    "Classify broader monotone tails outside the sharp nonzero terminal-velocity class, including possible nonconvergent thin envelopes. Finite first moment is sharp for nonzero finite terminal velocity, not a point-vs-line dichotomy.",
+    "Study last crossings and stationary tuning for general schedule families; use known criterion and bounded solution, and distinguish bounded stopping from zero-speed escape.",
+    "Examine the analogy with wave connection and actual time-dependent quantum potentials. No assumption of analyticity or finite turning point is made.",
+    "Compare terminal-line limit of Husimi Q* and the full oriented transfer map with Robnik–Romanovski WKB, Uzdin et al. constant-ratio dynamics, Long’s asymptotic connections and Leander’s RG. Seek a uniform connection for ω→0, with a signed angle prediction and error bounds; no priority assertion.",
+    "Astra verified I8–I9 and the fixed-start rest-release scope; experimental feasibility, timing errors and finite-time measurements remain to be studied."
+  ],
+  "attribution": [
+    {
+      "source": "Hung Cheng and Tai Tsun Wu, An Aging Spring (1970), Stud. Appl. Math. 49, 183–185",
+      "url": "https://doi.org/10.1002/sapm1970492183",
+      "role": "Classical exponential problem and exact special-function solution; bibliographic record and secondary attribution verified, full original not read."
+    },
+    {
+      "source": "Steven Strogatz, Lecture 24: Aging spring and adiabatic invariants",
+      "url": "https://www.youtube.com/watch?v=0aOGndPFnEU",
+      "role": "Pedagogical problem, slow variation and breakdown."
+    },
+    {
+      "source": "Edward V. Krisner and William C. Troy, New insights into the behavior of the classic aging spring problem (DCDS 46, 331–347, 2026; online 2025)",
+      "url": "https://doi.org/10.3934/dcds.2025102",
+      "role": "Stretched exponential oscillatory structure, sufficient no-return threshold, bounded solutions."
+    },
+    {
+      "source": "Corey Leander, When does an aging spring stop oscillating? (2026)",
+      "url": "https://github.com/coreyman317/aging-spring/blob/main/aging-spring.txt",
+      "role": "Perturbative RG, distinct transition and last-crossing times, Bessel matching, terminal velocity, reversal. Manuscript, not independently proof-verified here."
+    },
+    {
+      "source": "Christopher D. Long, Aging oscillators beyond exponential decay (Paper I), 2026",
+      "url": "https://github.com/long-mathematics/aging-oscillators/blob/main/aging-laws.tex",
+      "role": "General varying-order Bessel connection, Wronskian terminal map, sharp threshold. Repository identifies primary AI generation/no human verification."
+    },
+    {
+      "source": "Christopher D. Long, Resonance statistics for aging oscillators (Paper II), 2026",
+      "url": "https://hexagonmath.org/2612.07725",
+      "role": "Resonance and quantization, exact timing and reversal statistics."
+    },
+    {
+      "source": "Christopher D. Long, Escape and limiting speed in systems of aging springs (Paper III), 2026",
+      "url": "https://github.com/long-mathematics/aging-oscillators/blob/main/papers/III.tex",
+      "role": "Sharp first-moment theorem, bounded family, displacement and energy identities; scalar consequences."
+    },
+    {
+      "source": "bolverk/aging-spring-renormalisation",
+      "url": "https://github.com/bolverk/aging-spring-renormalisation",
+      "role": "RG and timescale notebook, verification of other manuscripts, Lean formalisation as reported by repository, not independently rebuilt here."
+    },
+    {
+      "source": "Chen, Goldenfeld and Oono, Renormalization group and singular perturbations (1996)",
+      "url": "https://doi.org/10.1103/PhysRevE.54.376",
+      "role": "Established RG method, not our contribution."
+    },
+    {
+      "source": "NIST DLMF §2.8, Differential Equations with a Parameter",
+      "url": "https://dlmf.nist.gov/2.8",
+      "role": "WKB simple turning-point and Airy connection theory; contrast with positive fading frequency."
+    },
+    {
+      "source": "Claude AI, review of v7 (user-provided handoff, 26 Dec 2026)",
+      "role": "Five teaching beats, sharp necessity proof, pre-hold tuning, inverse-fourth example, technical estimates. AI review, not peer review."
+    },
+    {
+      "source": "Kôdi Husimi, Miscellanea in Elementary Quantum Mechanics, II (1953), Prog. Theor. Phys. 9, 381–402",
+      "url": "https://doi.org/10.1143/ptp/9.4.381",
+      "role": "Original parametric oscillator method and nonadiabaticity parameter, identified as Q* in later literature; equation correspondence checked using Deffner and Lutz (2008), not a complete reading of the 1953 paper."
+    },
+    {
+      "source": "Sebastian Deffner and Eric Lutz, Nonequilibrium work distribution of a quantum harmonic oscillator (2008), Phys. Rev. E 77, 021128",
+      "url": "https://doi.org/10.1103/PhysRevE.77.021128",
+      "role": "Eq. (15) is algebraically Q*=tr(NN^T)/2 in our coordinates; Eq. (19) relates it to the adiabatic invariant. Full preprint arXiv:0711.3914."
+    },
+    {
+      "source": "Marko Robnik and Valery G. Romanovski, Energy evolution in time-dependent harmonic oscillator (2006)",
+      "url": "https://arxiv.org/abs/nlin/0608004",
+      "role": "Same classical equal-energy ensemble, energy mean and variance relation equivalent to R2, transition matrix and WKB all-orders treatment. Their general finite-endpoint theory is not automatically a uniform connection through omega→0."
+    },
+    {
+      "source": "Raam Uzdin, Emanuele G. Dalla Torre, Ronnie Kosloff, and Nimrod Moiseyev, Effects of an exceptional point on the dynamics of a single particle in a time-dependent harmonic trap (2013), Phys. Rev. A 88, 022505",
+      "url": "https://doi.org/10.1103/PhysRevA.88.022505",
+      "role": "Eqs. (5),(7)–(11),(15),(17)–(19): same second-moment matrix in energy/action coordinates, normalized invariant, critical |mu|=2 spectrum, ellipse axis ratio and exact constant-ratio schedule; explicit semiclassical damping analogy. Strong precedent for M1–M4 and M7–M8."
+    },
+    {
+      "source": "Astra AI, referee report on v10 (26 Dec 2026)",
+      "role": "Checked fixed-time stopping map, proposed experimental control and timing tolerance, derived V1–V5 and tested exponential reference-mismatch expansion. AI review, no human peer review."
+    },
+    {
+      "source": "Michael Baake and Ulrike Schlägel, The Peano–Baker series (2011)",
+      "url": "https://arxiv.org/abs/1011.1775",
+      "role": "Established convergence of ordered integral expansions; no new priority claim."
+    }
+  ]
+}

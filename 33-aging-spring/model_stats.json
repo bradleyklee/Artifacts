@@ -1,0 +1,96 @@
+{
+  "normalization": "m=omega0=1; k(10)=e^-1; illustrative comparison only",
+  "rows": [
+    {
+      "law": "exp(\u2212(t/10)^0.5)",
+      "family": "Stretched exponential",
+      "p": 0.5,
+      "phase_budget": 80.0,
+      "C": 0.03481162487901496,
+      "c_x": 0.01740939236115103,
+      "c_v": -0.03014568434009666,
+      "stop_angle_deg": 30.006803871701464,
+      "tail_bound": 2.1897513161940423e-13,
+      "t_end": 21160.0,
+      "terminal": "line"
+    },
+    {
+      "law": "exp(\u2212(t/10)^1)",
+      "family": "Stretched exponential",
+      "p": 1,
+      "phase_budget": 20.0,
+      "C": 0.17989970811646092,
+      "c_x": -0.0668331241731237,
+      "c_v": 0.16702466432730126,
+      "stop_angle_deg": 21.80828719546007,
+      "tail_bound": 4.959920775407864e-17,
+      "t_end": 460.0,
+      "terminal": "line"
+    },
+    {
+      "law": "exp(\u2212(t/10)^2)",
+      "family": "Stretched exponential",
+      "p": 2,
+      "phase_budget": 12.533141373155003,
+      "C": 0.3730120180856373,
+      "c_x": 0.22957772902453308,
+      "c_v": 0.29399325157604866,
+      "stop_angle_deg": 142.01391639569917,
+      "tail_bound": 5.342123710470086e-19,
+      "t_end": 67.82329983125268,
+      "terminal": "line"
+    },
+    {
+      "law": "(1+t/5.82)^(\u22121)",
+      "family": "Laurent tail",
+      "p": 1,
+      "phase_budget": null,
+      "C": 0.0,
+      "c_x": 0.0,
+      "c_v": 0.0,
+      "stop_angle_deg": null,
+      "tail_bound": null,
+      "terminal": "point",
+      "scale": 5.819767068693264
+    },
+    {
+      "law": "(1+t/15.41)^(\u22122)",
+      "family": "Laurent tail",
+      "p": 2,
+      "phase_budget": null,
+      "C": 0.0,
+      "c_x": 0.0,
+      "c_v": 0.0,
+      "stop_angle_deg": null,
+      "tail_bound": null,
+      "terminal": "point",
+      "scale": 15.414940825367982
+    },
+    {
+      "law": "(1+t/25.28)^(\u22123)",
+      "family": "Laurent tail",
+      "p": 3,
+      "phase_budget": 50.55452946314258,
+      "C": 0.004493997103950094,
+      "c_x": 0.003980894708602741,
+      "c_v": -0.00208530268530267,
+      "stop_angle_deg": 62.35321008447559,
+      "tail_bound": null,
+      "terminal": "line",
+      "scale": 25.27726473157129
+    },
+    {
+      "law": "(1+t/35.21)^(\u22124)",
+      "family": "Laurent tail",
+      "p": 4,
+      "phase_budget": 35.20811664187798,
+      "C": 0.028015322638210834,
+      "c_x": -0.0221119395969888,
+      "c_v": -0.017202337916171956,
+      "stop_angle_deg": 127.88170366615287,
+      "tail_bound": null,
+      "terminal": "line",
+      "scale": 35.20811664187798
+    }
+  ]
+}

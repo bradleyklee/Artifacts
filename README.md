@@ -375,3 +375,18 @@ enumerators agree, and the artifact includes recursive construction,
 seeded compactness experiments, CAD models, a toon-rendering pipeline,
 and an illustrated building manual. Physical fit and balance remain
 experimental; no Lean kernel check is claimed.
+
+## 33. aging-spring
+
+[When energy goes missing — Does phase area collapse?](33-aging-spring/paper.pdf)
+
+An illustrated field guide to the aging harmonic oscillator. It follows the
+canonical area law, the dilated energy ellipse, and the fixed-time mapping
+from a circle of starting conditions to a terminal-velocity segment. The
+tuned rest-release example supplies a physical stopping-position prediction
+and a nonzero-velocity control. The supplement reconstructs the radii from
+two energies and studies a convergent correction series about an exact WKB
+reference. The artifact contains [source, derivations and AI referee reports](33-aging-spring/README.md),
+reproducible numerical tests, and citations to prior oscillator research.
+Uniform adiabatic/RG asymptotics, comparative efficiency and physical lab
+validation remain open; no human peer review or priority claim is implied.

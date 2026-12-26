@@ -1,0 +1,150 @@
+{
+  "status": "numeric sanity tests; theoretical bounds evaluated by ordinary floating quadrature for these examples, not interval-certified",
+  "block_methods": [
+    {
+      "law": "exponential k=e^(-0.16t)",
+      "C_exact": 0.22126864919145744,
+      "c_exact": [
+        0.16548380461475973,
+        0.1468840547004211
+      ],
+      "rows": [
+        {
+          "delta": 0.5,
+          "blocks": 54,
+          "max_matrix_error": 0.0008306285276496745,
+          "finite_time_error_bound": 0.017714045136219936,
+          "c_error": 0.0008292656809007176,
+          "terminal_error_bound": 0.017714046840952877,
+          "half_length": 0.22088263856489662,
+          "relative_area_error": 3.552713678800501e-15
+        },
+        {
+          "delta": 0.25,
+          "blocks": 106,
+          "max_matrix_error": 0.0002199001457847439,
+          "finite_time_error_bound": 0.00461747734765724,
+          "c_error": 0.00021956336982716484,
+          "terminal_error_bound": 0.0046174790523901815,
+          "half_length": 0.2211650551085489,
+          "relative_area_error": 3.552713678800501e-15
+        },
+        {
+          "delta": 0.125,
+          "blocks": 211,
+          "max_matrix_error": 5.658976230868408e-05,
+          "finite_time_error_bound": 0.001179461589776495,
+          "c_error": 5.650340791940256e-05,
+          "terminal_error_bound": 0.0011794632945094368,
+          "half_length": 0.22124175718630212,
+          "relative_area_error": 2.6645352591003757e-15
+        },
+        {
+          "delta": 0.0625,
+          "blocks": 419,
+          "max_matrix_error": 1.4354604942816686e-05,
+          "finite_time_error_bound": 0.0002981001119791765,
+          "c_error": 1.4332594841126272e-05,
+          "terminal_error_bound": 0.00029810181671211834,
+          "half_length": 0.2212617947576778,
+          "relative_area_error": 5.329070518200751e-15
+        }
+      ]
+    },
+    {
+      "law": "inverse-fourth k=(1+t/5)^(-4)",
+      "C_exact": 0.21406407010606923,
+      "c_exact": [
+        0.09508940807917078,
+        -0.1917848549326277
+      ],
+      "rows": [
+        {
+          "delta": 0.5,
+          "blocks": 38,
+          "max_matrix_error": 0.0006928595306631078,
+          "finite_time_error_bound": 0.012196633685123127,
+          "c_error": 0.00037943587407521625,
+          "terminal_error_bound": 0.012274266130792575,
+          "half_length": 0.21387612437550071,
+          "relative_area_error": 9.103828801926284e-15
+        },
+        {
+          "delta": 0.25,
+          "blocks": 72,
+          "max_matrix_error": 0.0001836685406030647,
+          "finite_time_error_bound": 0.003339548045935676,
+          "c_error": 9.958054101521446e-05,
+          "terminal_error_bound": 0.0034171804916051252,
+          "half_length": 0.2140247981706931,
+          "relative_area_error": 1.0436096431476471e-14
+        },
+        {
+          "delta": 0.125,
+          "blocks": 140,
+          "max_matrix_error": 4.747101488446169e-05,
+          "finite_time_error_bound": 0.0008763774328983059,
+          "c_error": 2.4349468733847398e-05,
+          "terminal_error_bound": 0.000954009878567755,
+          "half_length": 0.2140660491072427,
+          "relative_area_error": 9.325873406851315e-15
+        },
+        {
+          "delta": 0.0625,
+          "blocks": 276,
+          "max_matrix_error": 1.2073179068152026e-05,
+          "finite_time_error_bound": 0.00022466452303116137,
+          "c_error": 1.4345138222998449e-05,
+          "terminal_error_bound": 0.0003022969687006106,
+          "half_length": 0.21407694151587603,
+          "relative_area_error": 2.5091040356528538e-14
+        }
+      ]
+    }
+  ],
+  "local_eigenvalue_heuristic": [
+    {
+      "g": 0.08,
+      "C_exact": 0.22126864919145747,
+      "C_local_eigenvalue_guess": 0.17155277699214136,
+      "ratio": 0.7753144316604094
+    },
+    {
+      "g": 0.04,
+      "C_exact": 0.1580505572028813,
+      "C_local_eigenvalue_guess": 0.1213061319425267,
+      "ratio": 0.7675147376216606
+    },
+    {
+      "g": 0.02,
+      "C_exact": 0.11235467299660316,
+      "C_local_eigenvalue_guess": 0.08577638849607068,
+      "ratio": 0.7634429989277257
+    },
+    {
+      "g": 0.01,
+      "C_exact": 0.079692154882172,
+      "C_local_eigenvalue_guess": 0.06065306597126335,
+      "ratio": 0.7610920555598139
+    },
+    {
+      "g": 0.005,
+      "C_exact": 0.0564561548355109,
+      "C_local_eigenvalue_guess": 0.04288819424803534,
+      "ratio": 0.759672605635173
+    },
+    {
+      "g": 0.0025,
+      "C_exact": 0.03990540167143526,
+      "C_local_eigenvalue_guess": 0.030326532985631673,
+      "ratio": 0.759960599703467
+    },
+    {
+      "g": 0.00125,
+      "C_exact": 0.028214758493651647,
+      "C_local_eigenvalue_guess": 0.02144409712401767,
+      "ratio": 0.760031213056196
+    }
+  ],
+  "asymptotic_heuristic_ratio": 0.7601734505331404
+}
