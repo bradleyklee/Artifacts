@@ -1,7 +1,7 @@
 """Retarget the cap/link/hub keyframes from the explicit symmetric roll law.
 Run against the published Blend. Saves to a new file; does not alter the original.
 """
-import bpy, numpy as np, math
+import bpy, numpy as np, math, json
 from mathutils import Matrix, Vector
 from pathlib import Path
 O=np.array([0.,10,0]);ex,ey,ez=np.eye(3)
@@ -9,7 +9,8 @@ T=np.array([-10.0104,19.6673,0.])
 d=np.array([-1.,1,0])/np.sqrt(2);w=np.array([1.,1,0])/np.sqrt(2)
 src=np.column_stack((d,w,np.cross(d,w)))
 a=6+(T+4*ey)@d;b=(T+4*ey)@w
-theta0=104.5424;amplitude=10;N=72;scale=.04
+model=json.loads(Path("coherent_model.json").read_text())
+theta0=model["theta0_deg"];amplitude=model["amplitude_deg"];N=72;scale=.04
 C=np.array([0.,0.,1.95])
 def unit(v):return v/np.linalg.norm(v)
 def part_pose(n,u):

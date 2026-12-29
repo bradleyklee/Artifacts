@@ -6,6 +6,8 @@ Distinguish an algorithmic prediction from a value adopted from experiment.
 
 ## Questions
 
+**Revision 2** replaces the arbitrary excursion with a coherent harmonic two-state expectation. Please check the new physics before accepting the visual interpretation. The earlier electronic and CAD checks remain relevant.
+
 1. **CAD geometry.** Re-derive the symmetric roll formula from the nominal LDraw joint
    geometry in README.md; check the inverse, angular derivative, and ideal limits.
    Inspect audit_cad.py: are the H and O reference points defined consistently,
@@ -32,7 +34,8 @@ Distinguish an algorithmic prediction from a value adopted from experiment.
    angstrom / radian conversion and rough comparison to NIST's band strength.
    Assess whether this suffices to claim a qualitative IR-active bend rather
    than a quantitative rovibrational calculation or an actual driven trajectory.
-6. **Publication.** Identify any unsupported precision, misleading labels or
+6. **Coherent amplitude and quantum beating.** Reproduce coherent_model.py from Stillinger eq. (2.14). Check Wilson G, the symmetric mode coupling, the harmonic angle matrix element, the sign and magnitude of radial displacement, and the distinction between the measured phase frequency and predicted harmonic scale. Derive the real-line density, mean, probability imbalance, and linearized dipole moment independently. Check the rendered phase, plotted mean and ranges against the CAD measurement. Assess whether the deliberately hybrid harmonic-amplitude/measured-frequency model is adequate for a scientific cartoon, not a full anharmonic wave packet.
+7. **Publication.** Identify any unsupported precision, misleading labels or
    conflations. Recommend specific corrections, independent computations or
    a minimal counterexample. Distinguish major from minor concerns and provide
    direct commands / observed outputs where possible.
@@ -41,6 +44,7 @@ Distinguish an algorithmic prediction from a value adopted from experiment.
 
 ```
 python -m pip install numpy scipy
+python coherent_model.py
 python verify.py
 ```
 

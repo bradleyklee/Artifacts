@@ -4,6 +4,7 @@ from mathutils.bvhtree import BVHTree
 from itertools import combinations
 from pathlib import Path
 
+model=json.loads(Path("coherent_model.json").read_text())
 s=bpy.context.scene
 names=['Oxygen hub','Left angle link','H1','Right angle link','H2','Lone pair 1','Lone pair 2','98138 gray center cap']
 obs=[bpy.data.objects[n] for n in names]
@@ -26,7 +27,7 @@ for fr in range(1,73):
   bar=obs[i].matrix_world@T
   port=obs[0].matrix_world@(Vector((0,10,0))*scale+6*scale*n)
   jointmax=max(jointmax,(bar-port).length/scale)
- th=angle(*H); target=104.5424+10*math.sin(2*math.pi*(fr-1)/72)
+ th=angle(*H); target=model["theta0_deg"]+model["amplitude_deg"]*math.sin(2*math.pi*(fr-1)/72)
  rows.append(dict(frame=fr,theta=th,target=target,error=th-target,OH=[h.length/scale for h in H],electron_angle=angle(*E),
   midpoint=(H[0]+H[1]).normalized()[:],oxygen=O[:]))
  trees=[tree(o) for o in obs]

@@ -5,7 +5,12 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.constants import c,hbar,physical_constants
 P=Path(__file__).resolve().parent
-theta0=104.5424
+from coherent_model import result as coherent
+archived=json.loads((P/"coherent_model.json").read_text())
+assert abs(archived["amplitude_deg"]-coherent["amplitude_deg"])<1e-10
+assert abs(archived["linearized_dipole_amplitude_D"]-coherent["linearized_dipole_amplitude_D"])<1e-10
+theta0=coherent["theta0_deg"]
+A=coherent["amplitude_deg"]
 d=json.loads((P/'cad_audit.json').read_text())
 assert len(d['rows'])==72
 assert d['max_angle_error_deg']<2e-5
@@ -26,11 +31,11 @@ deriv=-2*b*(a+b*np.cos(ph))*np.sin(ph)/((a*a+b*b)*np.sin(theta(ph)))
 h=1e-5
 assert abs(deriv-(theta(ph+h)-theta(ph-h))/(2*h))<1e-9
 theta_range=np.rad2deg([theta(np.pi),theta(0)])
-assert theta_range[0]<theta0-10 and theta_range[1]>theta0+10
+assert theta_range[0]<theta0-A and theta_range[1]>theta0+A
 # Verify actual displayed sequence of 36 unique time samples.
 f=list(range(19,56,2));seq=f+f[-2:0:-1];i=seq.index(37);seq=seq[i:]+seq[:i]
 assert len(seq)==36
-target=theta0-10*np.sin(2*np.pi*np.arange(36)/36)
+target=theta0-A*np.sin(2*np.pi*np.arange(36)/36)
 assert np.max(np.abs(target-np.array([d['rows'][i-1]['theta'] for i in seq])))<2e-5
 # Finite-field electronic-energy derivative (includes nuclear term).
 rows=json.loads((P/'correlated.json').read_text())
@@ -87,6 +92,6 @@ assert abs(opt['r_angstrom'][0]-opt['r_angstrom'][1])<1e-5
 assert abs(opt['theta_deg']-104.5)<.3
 f_phys=1594.7*100*c
 sigma=math.sqrt(hbar/(2*I_si*2*math.pi*f_phys))
-result=dict(theta_range_deg=theta_range.tolist(),roll_at_nominal_deg=float(np.rad2deg(ph)),dtheta_droll=float(deriv),display_period_s=3.,physical_period_fs=1e15/f_phys,slowdown_ratio=3*f_phys,nominal_dipole_D=mu(0),dipole_range_D=[mu(10),mu(-10)],field_step_delta_D=field_diff,coarse_interpolation_holdout_max_D=interp_error,basis_check_DZ={str(k):v['mu_debye'] for k,v in dz.items()},dipole_derivative_and_energy_curvature=derivatives,fixed_r_inertia_amu_A2=I,ground_state_angular_rms_deg=math.degrees(sigma),linear_transition_dipole_D=abs(derivatives['1']['dipole_D_per_deg'])*math.degrees(sigma),cad_max_sampled_angle_error_deg=d['max_angle_error_deg'],cad_nonmating_collisions=len(d['nonmating_surface_intersections']),optimized_geometry={k:opt[k] for k in ('r_angstrom','theta_deg','energy_Eh','max_internal_gradient','converged')})
+result=dict(coherent_model=coherent,theta_range_deg=theta_range.tolist(),roll_at_nominal_deg=float(np.rad2deg(ph)),dtheta_droll=float(deriv),display_period_s=3.,physical_period_fs=1e15/f_phys,slowdown_ratio=3*f_phys,nominal_dipole_D=mu(0),electronic_scan_dipole_range_D=[mu(10),mu(-10)],field_step_delta_D=field_diff,coarse_interpolation_holdout_max_D=interp_error,basis_check_DZ={str(k):v['mu_debye'] for k,v in dz.items()},dipole_derivative_and_energy_curvature=derivatives,fixed_r_inertia_amu_A2=I,fixed_r_measured_frequency_angular_rms_deg=math.degrees(sigma),fixed_r_measured_frequency_linear_transition_dipole_D=abs(derivatives['1']['dipole_D_per_deg'])*math.degrees(sigma),cad_max_sampled_angle_error_deg=d['max_angle_error_deg'],cad_nonmating_collisions=len(d['nonmating_surface_intersections']),optimized_geometry={k:opt[k] for k in ('r_angstrom','theta_deg','energy_Eh','max_internal_gradient','converged')})
 (P/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2));print('PASS')

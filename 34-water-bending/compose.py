@@ -2,11 +2,10 @@ import json,math,subprocess
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-from scipy.interpolate import PchipInterpolator
+from coherent_model import density
 P=Path(__file__).resolve().parent;out=P
-data=json.load(open(P/'correlated.json'))
-arr=np.array(sorted((q['theta'],q['mu_debye']) for q in data if q['basis']=='aug-cc-pvtz' and q['field']==.0002))
-mu=PchipInterpolator(arr[:,0],arr[:,1]);theta0=104.5424
+model=json.load(open(P/'coherent_model.json'))
+theta0=model['theta0_deg'];A=model['amplitude_deg'];mu0=model['mu0_D'];slope=model['fixed_r_dipole_slope_D_per_deg']
 W,H=1280,720
 BG=(15,30,43);TEXT=(236,243,247);SUB=(155,185,201);ACC=(91,211,220);BLUE=(63,149,235);GRAY=(180,192,204)
 fontroot=Path('/usr/share/fonts/truetype/dejavu')
@@ -30,17 +29,17 @@ for fr in frames:
   bg=backdrop.copy();bg.paste(fg,(0,0),fg.getchannel('A'))
   q=pre/f'{fr:04d}.png';bg.save(q)
   subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(q),'-vf','nlmeans=s=7.5:p=5:r=11','-frames:v','1',str(s)],check=True)
- theta=theta0+10*math.sin(2*math.pi*(fr-1)/72);dip=float(mu(theta))
+ co=math.sin(2*math.pi*(fr-1)/72);theta=theta0+A*co;dip=mu0+slope*A*co
  im=Image.new('RGB',(W,H),BG);render=Image.open(s).convert('RGB').resize((720,720),Image.Resampling.LANCZOS);im.paste(render,(0,0))
  draw=ImageDraw.Draw(im)
  # right side: concise scientific annotation and actual vector direction.
  x=754
  draw.text((x,36),'WATER',font=F['title'],fill=TEXT)
- draw.text((x,90),'Gas-phase IR bend  ·  1,595 cm⁻¹ (measured)',font=F['sub'],fill=SUB)
+ draw.text((x,90),'50/50 coherent bend · 1,595 cm⁻¹ (measured)',font=F['sub'],fill=SUB)
  draw.line((x,129,1240,129),fill=(52,79,97),width=2)
- draw.text((x,149),'H–O–H angle',font=F['label'],fill=SUB)
- draw.text((x,178),f'{theta:.2f}°',font=F['metric'],fill=TEXT)
- draw.text((1018,149),'Dipole magnitude',font=F['label'],fill=SUB)
+ draw.text((x,149),'Mean H–O–H angle',font=F['label'],fill=SUB)
+ draw.text((x,178),f'{theta:.1f}°',font=F['metric'],fill=TEXT)
+ draw.text((1018,149),'Mean dipole*',font=F['label'],fill=SUB)
  draw.text((1018,178),f'{dip:.2f} D',font=F['metric'],fill=ACC)
  # True planar molecular geometry, vector convention negative → positive.
  O=(996,284);L=100;half=math.radians(theta/2)
@@ -55,20 +54,29 @@ for fr in frames:
  draw.line((ax,top,ax,bottom-9),fill=ACC,width=5)
  draw.polygon([(ax-9,bottom-13),(ax+9,bottom-13),(ax,bottom)],fill=ACC)
  draw.text((ax+14,top+19),'μ',font=F['head'],fill=ACC)
- draw.text((x,386),'Calculated dipole vs. bend angle',font=F['head'],fill=TEXT)
- # chart
- l,t,r,bt=800,438,1232,596
- x0,x1=94.5424,114.5424;y0,y1=1.65,2.02
- def xy(a,v):return l+(a-x0)/(x1-x0)*(r-l),bt-(v-y0)/(y1-y0)*(bt-t)
- for v in (1.70,1.85,2.00):
-  _,Y=xy(x0,v);draw.line((l,Y,r,Y),fill=(43,65,81),width=1);draw.text((l-12,Y),f'{v:.2f}',font=F['axis'],fill=SUB,anchor='rm')
- for a in [95,105,114]:
-  X,_=xy(a,y0);draw.text((X,bt+10),f'{a}°',font=F['axis'],fill=SUB,anchor='mt')
- draw.line((l,t,l,bt,r,bt),fill=(102,131,148),width=1)
- aa=np.linspace(x0,x1,201);draw.line([xy(a,float(mu(a))) for a in aa],fill=ACC,width=3)
- X,Y=xy(theta,dip);draw.line((X,Y,X,bt),fill=(97,151,160),width=1);draw.ellipse((X-6,Y-6,X+6,Y+6),fill=ACC,outline=TEXT,width=2)
- draw.text((x,640),'CCSD(T)/aug-cc-pVTZ · fixed O–H length',font=F['small'],fill=SUB)
- draw.text((x,669),'±10° illustrative · 3 s/cycle (physical 20.9 fs)',font=F['small'],fill=SUB)
+ draw.text((x,386),'Angular probability density',font=F['head'],fill=TEXT)
+ # Density with respect to y; horizontal axis in degrees. Shared y-scale.
+ l,t,r,bt=773,435,1238,574
+ ymin,ymax=-4,4;top_density=.52
+ def xy(y,p):return l+(y-ymin)/(ymax-ymin)*(r-l),bt-p/top_density*(bt-t)
+ ys=np.linspace(-4,4,321)
+ for level in (.2,.4):
+  _,Y=xy(0,level);draw.line((l,Y,r,Y),fill=(43,65,81),width=1)
+ for sel,color in [(ys[ys<=0],(46,78,128)),(ys[ys>=0],(131,78,48))]:
+  curve=[xy(y,float(density(y,co))) for y in sel]
+  draw.polygon([(curve[0][0],bt)]+curve+[(curve[-1][0],bt)],fill=color)
+ draw.line([xy(y,float(density(y,co))) for y in ys],fill=TEXT,width=3)
+ draw.line((l,bt,r,bt),fill=(102,131,148),width=1)
+ xmid,_=xy(0,0);draw.line((xmid,t,xmid,bt),fill=(118,131,143),width=1)
+ xm,_=xy(co,0);draw.line((xm,t,xm,bt),fill=ACC,width=3)
+ draw.text((xm,t-6),"Mean",font=F["axis"],fill=ACC,anchor="mb")
+ for deg in (80,90,105,120,130):
+  X,_=xy((deg-theta0)/A,0);draw.text((X,bt+8),f'{deg}°',font=F['axis'],fill=SUB,anchor='mt')
+ pl=.5-.5*math.sqrt(2/math.pi)*co
+ draw.text((l,608),f'Left {100*pl:.0f}%',font=F['axis'],fill=(139,184,244))
+ draw.text((r,608),f'Right {100*(1-pl):.0f}%',font=F['axis'],fill=(240,169,119),anchor='rt')
+ draw.text((x,640),'*Linearized fixed-r CCSD(T) dipole expectation',font=F['small'],fill=SUB)
+ draw.text((x,669),'±8.85° harmonic · 3 s/cycle (physical 20.9 fs)',font=F['small'],fill=SUB)
  im.save(panels/f'{fr:04d}.png')
 # Start at equilibrium and let the model open/close in a 3-second period.
 sequence=frames+frames[-2:0:-1]

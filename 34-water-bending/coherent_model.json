@@ -1,0 +1,40 @@
+{
+  "model": "equal coherent harmonic bend superposition, measured phase frequency",
+  "theta0_deg": 104.5424,
+  "amplitude_deg": 8.85090825976605,
+  "angle_extrema_deg": [
+    95.69149174023396,
+    113.39330825976604
+  ],
+  "harmonic_wavenumbers_cm_1": [
+    1649.2067764484034,
+    3831.8614712706344
+  ],
+  "signed_angular_transition_deg": [
+    8.85090825976605,
+    0.014170671776787885
+  ],
+  "angular_ground_rms_deg": 8.85091960367585,
+  "each_bond_transition_A": [
+    -0.004004881551586655,
+    -0.04773650376041496
+  ],
+  "bend_radial_excursion_A": 0.004004881551586655,
+  "measured_fundamental_cm_1": 1594.7,
+  "beat_THz": 47.80790327726,
+  "physical_period_fs": 20.91704365699831,
+  "display_period_s": 3,
+  "mu0_D": 1.8420712415436387,
+  "fixed_r_dipole_slope_D_per_deg": -0.014649792282501628,
+  "linearized_dipole_amplitude_D": 0.1296639675170506,
+  "dipole_expectation_extrema_D": [
+    1.712407274026588,
+    1.9717352090606892
+  ],
+  "quadrature_max_abs_errors": {
+    "normalization": 3.3306690738754696e-16,
+    "mean_y": 4.440892098500626e-16,
+    "mean_dipole_D": 6.661338147750939e-16,
+    "left_right_imbalance": 1.3211653993039363e-14
+  }
+}
