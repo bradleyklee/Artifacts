@@ -1,13 +1,13 @@
 # Water in eight LEGO pieces
 
-**Artifact 34 • final documentation revision • 28 December 2026.**  
-**Reviewed:** Claude’s report concerns revision 1; the coherent animation (revision 2) is unchanged and has not been separately accepted by the reviewer.
+**Artifact 34 • final visual polish • 28 December 2026.**  
+**Reviewed:** Claude’s report concerns revision 1; the coherent animation (revision 2) has received a single-color plotting refinement only and has not been separately accepted by the reviewer.
 
 [MP4 animation](Water_Bending.mp4) · [Full reproducible source](Water_Bending_Source.zip) · [Referee extract](Water_Bending_Referee.zip) · [Claude's report](FromClaude/Referee.md) · [Response to Claude](FromClaude/Response.md) · [Coherent model](coherent_model.json) · [Numerical checks](verification.json)
 
 ![Water bending animation](Water_Bending.gif)
 
-A gas-phase H₂O bending-mode visualization, developed with Brad Klee and ChatGPT, 28 December 2026. Final documentation revision (after the review of revision 1): the revision-2 LEGO poses depict the oscillating mean angle of a deliberately simple coherent two-state quantum model. This is a harmonic-amplitude / measured-frequency surrogate, not an experiment, a literal nuclear trajectory, an automatically driven LEGO mechanism, or a full anharmonic rovibrational solution. The original arbitrary ±10° excursion has been replaced by a derived ±8.85° amplitude. The correlated electronic ground-state scan is retained.
+A gas-phase H₂O bending-mode visualization, developed with Brad Klee and ChatGPT, 28 December 2026. Final visual polish (following the documentation revision after review of revision 1): the revision-2 LEGO poses depict the oscillating mean angle of a deliberately simple coherent two-state quantum model. This is a harmonic-amplitude / measured-frequency surrogate, not an experiment, a literal nuclear trajectory, an automatically driven LEGO mechanism, or a full anharmonic rovibrational solution. The original arbitrary ±10° excursion has been replaced by a derived ±8.85° amplitude. The correlated electronic ground-state scan is retained.
 
 ## Parts and geometry
 
@@ -68,8 +68,7 @@ offset in the hub CAD.
 The refitted CAD audit now measures every H-to-red angle, interplane angle
 and bisector error and archives the negative symmetry result. The minimum
 hydrogen-swap red angle mismatch over the 72 frames is 77.62°.
-We deliberately retain the eight-piece build and the revision-2 video
-unchanged, as their purpose is to illustrate the nuclear bending expectation.
+We deliberately retain the eight-piece build and revision-2 motion, as their purpose is to illustrate the nuclear bending expectation. After the referee response, a cosmetic revision changed only the shading and left/right label colors in the angular density plot.
 The 90° cap spacing is decorative and the blue-cap geometry, dipole model,
 frequency and coherent density remain the quantitative content.
 See [the referee report](FromClaude/Referee.md) and [our response](FromClaude/Response.md).
@@ -142,7 +141,7 @@ p(y,t) = exp(-y²/2)/sqrt(2π) * (1+y²+2y cos χ(t))/2
 P_right - P_left = sqrt(2/π) cos χ
 ```
 
-This follows from orthonormal harmonic eigenfunctions, ⟨0|y|1⟩=1 and direct integrals over y. The equal coherent preparation maximizes the expectation amplitude among normalized pure superpositions of the two chosen states. The first excited stationary state alone does not oscillate. Distribution peaks need not coincide with the mean; the LEGO assembly traces the mean, not an individual molecule. The chart shows density per dimensionless coordinate y with horizontal axis converted to degrees (density per degree is p/A); coloured left/right halves and percentages are integrated probabilities on the full harmonic real line. Quantum tails extend beyond the displayed range. No hard molecular maximum/minimum angles are claimed: 95.69°–113.39° are extrema of this particular expectation-value model only.
+This follows from orthonormal harmonic eigenfunctions, ⟨0|y|1⟩=1 and direct integrals over y. The equal coherent preparation maximizes the expectation amplitude among normalized pure superpositions of the two chosen states. The first excited stationary state alone does not oscillate. Distribution peaks need not coincide with the mean; the LEGO assembly traces the mean, not an individual molecule. The chart shows density per dimensionless coordinate y with horizontal axis converted to degrees (density per degree is p/A); the red fill is one continuous nuclear angular probability density, not electron density. The left/right percentages are integrated probabilities on the full harmonic real line, split at the nominal angle. Color is a stylistic choice, not an electron label. Quantum tails extend beyond the displayed range. No hard molecular maximum/minimum angles are claimed: 95.69°–113.39° are extrema of this particular expectation-value model only.
 
 For display time t, choose χ=π/2+2πt/3s so that the video begins at the mean and initially closes. The MP4 is 6 s (two cycles; 144 frames at 24 fps, 36 time samples per cycle, each duplicated); GIF one cycle. The physical period is 20.917 fs, so display is ≈1.4342e14 times slower. The phase uses the measured vibrational gap while the amplitude and density use harmonic wavefunctions; this intentionally mixes experimental timing and harmonic shape, not an exact solution of a single anharmonic Hamiltonian. A prepared, oriented molecule with perfect coherence is assumed; no field strength, rotational ensemble, dephasing or preparation efficiency is modeled.
 

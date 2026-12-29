@@ -7,7 +7,7 @@ P=Path(__file__).resolve().parent;out=P
 model=json.load(open(P/'coherent_model.json'))
 theta0=model['theta0_deg'];A=model['amplitude_deg'];mu0=model['mu0_D'];slope=model['fixed_r_dipole_slope_D_per_deg']
 W,H=1280,720
-BG=(15,30,43);TEXT=(236,243,247);SUB=(155,185,201);ACC=(91,211,220);BLUE=(63,149,235);GRAY=(180,192,204)
+BG=(15,30,43);TEXT=(236,243,247);SUB=(155,185,201);ACC=(91,211,220);BLUE=(63,149,235);GRAY=(180,192,204);DENSITY_RED=(145,53,61)
 fontroot=Path('/usr/share/fonts/truetype/dejavu')
 def font(n,bold=False):return ImageFont.truetype(str(fontroot/('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')),n)
 F={k:font(n,b) for k,n,b in [('title',39,True),('small',17,False),('sub',19,False),('label',21,False),('metric',45,True),('axis',16,False),('head',23,True)]}
@@ -62,9 +62,9 @@ for fr in frames:
  ys=np.linspace(-4,4,321)
  for level in (.2,.4):
   _,Y=xy(0,level);draw.line((l,Y,r,Y),fill=(43,65,81),width=1)
- for sel,color in [(ys[ys<=0],(46,78,128)),(ys[ys>=0],(131,78,48))]:
-  curve=[xy(y,float(density(y,co))) for y in sel]
-  draw.polygon([(curve[0][0],bt)]+curve+[(curve[-1][0],bt)],fill=color)
+ # A single color denotes the single angular density; left/right are integration regions, not distinct species.
+ curve=[xy(y,float(density(y,co))) for y in ys]
+ draw.polygon([(curve[0][0],bt)]+curve+[(curve[-1][0],bt)],fill=DENSITY_RED)
  draw.line([xy(y,float(density(y,co))) for y in ys],fill=TEXT,width=3)
  draw.line((l,bt,r,bt),fill=(102,131,148),width=1)
  xmid,_=xy(0,0);draw.line((xmid,t,xmid,bt),fill=(118,131,143),width=1)
@@ -73,8 +73,8 @@ for fr in frames:
  for deg in (80,90,105,120,130):
   X,_=xy((deg-theta0)/A,0);draw.text((X,bt+8),f'{deg}°',font=F['axis'],fill=SUB,anchor='mt')
  pl=.5-.5*math.sqrt(2/math.pi)*co
- draw.text((l,608),f'Left {100*pl:.0f}%',font=F['axis'],fill=(139,184,244))
- draw.text((r,608),f'Right {100*(1-pl):.0f}%',font=F['axis'],fill=(240,169,119),anchor='rt')
+ draw.text((l,608),f'Left {100*pl:.0f}%',font=F['axis'],fill=SUB)
+ draw.text((r,608),f'Right {100*(1-pl):.0f}%',font=F['axis'],fill=SUB,anchor='rt')
  draw.text((x,640),'*Linearized fixed-r CCSD(T) dipole expectation',font=F['small'],fill=SUB)
  draw.text((x,669),'±8.85° harmonic · 3 s/cycle (physical 20.9 fs)',font=F['small'],fill=SUB)
  im.save(panels/f'{fr:04d}.png')
