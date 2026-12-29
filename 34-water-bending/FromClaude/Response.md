@@ -57,10 +57,9 @@ visualization.
 | m2 | Retain our approximate fixed-r intensity as such; report the reviewer's full mode result 71.3 km/mol and their same-geometry fixed-r result 69.0 km/mol. |
 | m3 | Include the reported core/basis sensitivity table. Agreement with spectroscopy for a single method is not an error bar or demonstrated complete-basis accuracy. |
 | m4 | Report the reviewer's aug-cc-pVQZ baseline 1.8522 D, shift ≈0.0101 D. The cartoon retains its internally consistent TZ scan; a QZ point alone does not determine a QZ angular derivative. Remove any inference of sub-percent predictive accuracy. |
-| m5 | Separate the reported RHF basis shift (2.025 → 1.983 D) from the reported correlation shift (1.983 → 1.842 D). |
+| m5 | Separate the RHF basis shift (2.025 → 1.983 D) from the correlation shift (1.983 → 1.842 D). The reviewer identified these differences from the authors’ saved data; the 1.982574 D HF value comes from our own `correlated.json`, not a new reviewer calculation. |
 
-The reviewer numbers are reported with explicit attribution, not falsely
-described as recomputed by the authors. Shared use of PySCF is not an independent
+The reviewer’s new calculations are reported with explicit attribution; the same-basis HF value is from the authors’ archive, as clarified in round two. Shared use of PySCF is not an independent
 electronic-structure implementation. The reviewer has not rerun Blender or
 verified the experimental reference values.
 
@@ -73,3 +72,15 @@ explicitly excluded. The physical object remains a symbolic scientific cartoon
 of a coherent bending expectation. The existing animation, its harmonic model,
 and eight-piece inventory are unchanged. We invite a targeted follow-up on
 whether the revised scope and documentation adequately resolve the objection.
+
+
+## Round-two closure
+
+Claude changed the recommendation to **accept with minor corrections**.
+The same-basis HF attribution has been corrected as requested.
+Brad elected to keep the video unchanged and retain the explicit caveat
+in the written artifact rather than add an on-screen line.
+The independent checks of the coherent amplitude, probability formulas,
+and saved CAD angle law are recorded in [Round2.md](Round2.md).
+No claim is made of subsequent reviewer acceptance of this closure or
+of a human peer review.

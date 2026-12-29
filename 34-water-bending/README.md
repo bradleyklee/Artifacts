@@ -1,9 +1,9 @@
 # Water in eight LEGO pieces
 
 **Artifact 34 • final visual polish • 28 December 2026.**  
-**Reviewed:** Claude’s report concerns revision 1; the coherent animation (revision 2) has received a single-color plotting refinement only and has not been separately accepted by the reviewer.
+**Review status:** Claude’s second-round recommendation is accept with minor corrections. The attribution correction is made; the proposed on-screen caveat was declined by Brad. The animation remains unchanged.
 
-[MP4 animation](Water_Bending.mp4) · [Full reproducible source](Water_Bending_Source.zip) · [Referee extract](Water_Bending_Referee.zip) · [Claude's report](FromClaude/Referee.md) · [Response to Claude](FromClaude/Response.md) · [Coherent model](coherent_model.json) · [Numerical checks](verification.json)
+[MP4 animation](Water_Bending.mp4) · [Full reproducible source](Water_Bending_Source.zip) · [Referee extract](Water_Bending_Referee.zip) · [Claude's report](FromClaude/Referee.md) · [Response to Claude](FromClaude/Response.md) · [Round-two assessment](FromClaude/Round2.md) · [Coherent model](coherent_model.json) · [Numerical checks](verification.json)
 
 ![Water bending animation](Water_Bending.gif)
 
@@ -72,7 +72,7 @@ We deliberately retain the eight-piece build and revision-2 motion, as their pur
 The 90° cap spacing is decorative and the blue-cap geometry, dipole model,
 frequency and coherent density remain the quantitative content.
 See [the referee report](FromClaude/Referee.md) and [our response](FromClaude/Response.md).
-The referee did not examine revision 2 or this final response.
+The first referee report predates revision 2. In the subsequent [round-two assessment](FromClaude/Round2.md), Claude recommends accept with minor corrections and reports an independently calculated bend amplitude of 8.859° versus our 8.851°, confirms the probability formulas and saved CAD angle law, and notes that Blender and the primary constant sources were not independently checked. The attribution error identified in round two is corrected here; the suggested on-screen caveat was declined by Brad in favor of the existing written scope statement. The animation is unchanged after the color refinement.
 
 ## Independent equilibrium geometry prediction
 
@@ -161,7 +161,7 @@ At each fixed equal bond length r=0.957848 Å, the water geometry is O=(0,0,0), 
 | 104.5424° | 2.0251 D | 1.8421 D |
 | 114.5424° | 1.8561 D | 1.6862 D |
 
-At nominal geometry the original RHF entry is 2.0251 D and the correlated TZ entry is 1.8421 D, versus the semiempirical equilibrium estimate 1.85704 D (ground-vibrational-state measured value 1.85498 D is distinct). These RHF and correlated entries change both method and basis: Claude reports the same-basis HF value ~1.983 D, so the basis shift is ~−0.042 D and the correlation shift ~−0.141 D. Claude also reports an all-electron aug-cc-pVQZ dipole 1.8522 D at the CAD geometry (shift +0.0101 D versus TZ). This basis sensitivity precludes inferring sub-percent predictive accuracy from agreement at a single basis. The existing animation consistently uses the TZ scan and linearized derivative; the QZ reference point alone does not provide a QZ slope. The dipole slope at fixed r is −0.014650 D/degree (1° central difference); with 2° step it is −0.014652 D/degree. This is not a full normal-mode derivative: a real ν₂ eigenvector has some symmetric bond length change. The original RHF Hessian, at the chosen rather than method-optimized geometry, gave dr/dθ≈−0.000510 Å/° for each bond; Claude reports −0.00056 Å/° at CCSD(T), consistent with a small stretching component; neither value is a replacement for a complete anharmonic nuclear calculation. The free molecule's O also moves to keep the centre of mass fixed; the animation fixes O and the bisector for ease of viewing.
+At nominal geometry the original RHF entry is 2.0251 D and the correlated TZ entry is 1.8421 D, versus the semiempirical equilibrium estimate 1.85704 D (ground-vibrational-state measured value 1.85498 D is distinct). These RHF and correlated entries change both method and basis: the authors’ own archived `correlated.json` (nominal aug-cc-pVTZ, `hf_mu_debye`) gives 1.982574 D, so the basis shift is ~−0.042 D and the correlation shift ~−0.141 D. Claude also reports an all-electron aug-cc-pVQZ dipole 1.8522 D at the CAD geometry (shift +0.0101 D versus TZ). This basis sensitivity precludes inferring sub-percent predictive accuracy from agreement at a single basis. The existing animation consistently uses the TZ scan and linearized derivative; the QZ reference point alone does not provide a QZ slope. The dipole slope at fixed r is −0.014650 D/degree (1° central difference); with 2° step it is −0.014652 D/degree. This is not a full normal-mode derivative: a real ν₂ eigenvector has some symmetric bond length change. The original RHF Hessian, at the chosen rather than method-optimized geometry, gave dr/dθ≈−0.000510 Å/° for each bond; Claude reports −0.00056 Å/° at CCSD(T), consistent with a small stretching component; neither value is a replacement for a complete anharmonic nuclear calculation. The free molecule's O also moves to keep the centre of mass fixed; the animation fixes O and the bisector for ease of viewing.
 
 The mean of the ±F total energies estimates zero-field energy to O(F²); central angle differences give a curvature of 0.159702 Eh/rad² at θ₀ (1°), 0.159696 (2°). Fixed-r effective inertia is
 `Iθ = mH r²/2 [1 − 2mH/(mO+2mH) sin²(θ/2)]`.
@@ -180,7 +180,7 @@ Using isotope masses 1.007825 u and 15.994915 u, this is 0.429959 u Å². Thus t
 - rebuild_motion.py: regenerate the kinematics from the roll formula in a new Blend file.
 - geometry_run.log, finite_field_run.log: run logs, including solver warnings.
 - REFEREE.md: review questions and reproduction instructions.
-- FromClaude/Referee.md, FromClaude/Response.md: the provided referee report and author response.
+- FromClaude/Referee.md, FromClaude/Response.md, FromClaude/Round2.md: the provided referee report, author response, and second-round assessment.
 - marker_symmetry.py, marker_symmetry.json: separate LDraw measure and direct-fit port-assignment obstruction.
 - compose.py, render_frames.py: renderer, using Blender 4.3.2, Pillow, NumPy, SciPy, FFmpeg, DejaVu Sans fonts.
 
