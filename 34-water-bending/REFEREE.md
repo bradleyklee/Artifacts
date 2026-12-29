@@ -45,6 +45,7 @@ Distinguish an algorithmic prediction from a value adopted from experiment.
 ```
 python -m pip install numpy scipy
 python coherent_model.py
+python marker_symmetry.py
 python verify.py
 ```
 
@@ -67,5 +68,4 @@ without trusting the original plotted output. The legacy RHF data are not used
 in the final movie. See README.md for citations and model limitations.
 
 A useful report would include an acceptance recommendation, a claim-by-claim
-table, major limitations, and the smallest failing test if any. No human peer
-review or independent Claude review has been performed yet.
+table, major limitations, and the smallest failing test if any. Claude supplied an independent driver-based review of revision 1 (commit e917537); see FromClaude/Referee.md and FromClaude/Response.md. Revision 2 and this final documentation revision have not received subsequent reviewer sign-off or human peer review. The red caps are decorative symbols only; the updated marker_symmetry.py and CAD audit specifically reproduce the symmetry limitation under the hypothetical directional interpretation.

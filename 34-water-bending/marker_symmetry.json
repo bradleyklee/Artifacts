@@ -1,0 +1,316 @@
+{
+  "nominal_static_LDraw": {
+    "HOH_deg": 104.54240000024774,
+    "OH_ldu": [
+      31.338697452472857,
+      31.338697452472857
+    ],
+    "marker_H_angles_deg": [
+      [
+        162.0524794211034,
+        80.37580846301164
+      ],
+      [
+        80.37580846301164,
+        162.0524794211034
+      ]
+    ],
+    "marker_bisector_antiparallel_error_deg": 25.024670583945934,
+    "marker_H_plane_angle_deg": 25.024670583945948
+  },
+  "roll_cone_axial_ldu": 29.813730044766192,
+  "roll_cone_transverse_ldu": 9.65688659998656,
+  "nonzero_projection_lower_bound_ldu": 20.156843444779632,
+  "opposing_port_min_HOH_deg": 144.10495884254073,
+  "candidate_assignments": 24,
+  "assignments": [
+    {
+      "red": [
+        "+x",
+        "+z"
+      ],
+      "blue_links": [
+        "-x",
+        "-z"
+      ],
+      "unused": "-y",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "+z"
+      ],
+      "blue_links": [
+        "-x",
+        "-y"
+      ],
+      "unused": "-z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "+z"
+      ],
+      "blue_links": [
+        "-z",
+        "-y"
+      ],
+      "unused": "-x",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "-z"
+      ],
+      "blue_links": [
+        "-x",
+        "+z"
+      ],
+      "unused": "-y",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "-z"
+      ],
+      "blue_links": [
+        "-x",
+        "-y"
+      ],
+      "unused": "+z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "-z"
+      ],
+      "blue_links": [
+        "+z",
+        "-y"
+      ],
+      "unused": "-x",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "-y"
+      ],
+      "blue_links": [
+        "-x",
+        "+z"
+      ],
+      "unused": "-z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "-y"
+      ],
+      "blue_links": [
+        "-x",
+        "-z"
+      ],
+      "unused": "+z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+x",
+        "-y"
+      ],
+      "blue_links": [
+        "+z",
+        "-z"
+      ],
+      "unused": "-x",
+      "obstruction": "opposed H axes: angle too wide"
+    },
+    {
+      "red": [
+        "-x",
+        "+z"
+      ],
+      "blue_links": [
+        "+x",
+        "-z"
+      ],
+      "unused": "-y",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "+z"
+      ],
+      "blue_links": [
+        "+x",
+        "-y"
+      ],
+      "unused": "-z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "+z"
+      ],
+      "blue_links": [
+        "-z",
+        "-y"
+      ],
+      "unused": "+x",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "-z"
+      ],
+      "blue_links": [
+        "+x",
+        "+z"
+      ],
+      "unused": "-y",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "-z"
+      ],
+      "blue_links": [
+        "+x",
+        "-y"
+      ],
+      "unused": "+z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "-z"
+      ],
+      "blue_links": [
+        "+z",
+        "-y"
+      ],
+      "unused": "+x",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "-y"
+      ],
+      "blue_links": [
+        "+x",
+        "+z"
+      ],
+      "unused": "-z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "-y"
+      ],
+      "blue_links": [
+        "+x",
+        "-z"
+      ],
+      "unused": "+z",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-x",
+        "-y"
+      ],
+      "blue_links": [
+        "+z",
+        "-z"
+      ],
+      "unused": "+x",
+      "obstruction": "opposed H axes: angle too wide"
+    },
+    {
+      "red": [
+        "+z",
+        "-y"
+      ],
+      "blue_links": [
+        "+x",
+        "-x"
+      ],
+      "unused": "-z",
+      "obstruction": "opposed H axes: angle too wide"
+    },
+    {
+      "red": [
+        "+z",
+        "-y"
+      ],
+      "blue_links": [
+        "+x",
+        "-z"
+      ],
+      "unused": "-x",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "+z",
+        "-y"
+      ],
+      "blue_links": [
+        "-x",
+        "-z"
+      ],
+      "unused": "+x",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-z",
+        "-y"
+      ],
+      "blue_links": [
+        "+x",
+        "-x"
+      ],
+      "unused": "+z",
+      "obstruction": "opposed H axes: angle too wide"
+    },
+    {
+      "red": [
+        "-z",
+        "-y"
+      ],
+      "blue_links": [
+        "+x",
+        "+z"
+      ],
+      "unused": "-x",
+      "obstruction": "H swap reflection impossible"
+    },
+    {
+      "red": [
+        "-z",
+        "-y"
+      ],
+      "blue_links": [
+        "-x",
+        "+z"
+      ],
+      "unused": "+x",
+      "obstruction": "H swap reflection impossible"
+    }
+  ]
+}

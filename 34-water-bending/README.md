@@ -1,12 +1,13 @@
 # Water in eight LEGO pieces
 
-**Artifact 34 • Revision 2 • 28 December 2026 • provisional, awaiting independent review.**
+**Artifact 34 • final documentation revision • 28 December 2026.**  
+**Reviewed:** Claude’s report concerns revision 1; the coherent animation (revision 2) is unchanged and has not been separately accepted by the reviewer.
 
-[MP4 animation](Water_Bending.mp4) · [Full reproducible source](Water_Bending_Source.zip) · [Claude referee extract](Water_Bending_Referee.zip) · [Review questions](REFEREE.md) · [Coherent model](coherent_model.json) · [Numerical checks](verification.json)
+[MP4 animation](Water_Bending.mp4) · [Full reproducible source](Water_Bending_Source.zip) · [Referee extract](Water_Bending_Referee.zip) · [Claude's report](FromClaude/Referee.md) · [Response to Claude](FromClaude/Response.md) · [Coherent model](coherent_model.json) · [Numerical checks](verification.json)
 
 ![Water bending animation](Water_Bending.gif)
 
-A gas-phase H₂O bending-mode visualization, developed with Brad Klee and ChatGPT, 28 December 2026. Revision 2: the LEGO poses depict the oscillating mean angle of a deliberately simple coherent two-state quantum model. This is a harmonic-amplitude / measured-frequency surrogate, not an experiment, a literal nuclear trajectory, an automatically driven LEGO mechanism, or a full anharmonic rovibrational solution. The original arbitrary ±10° excursion has been replaced by a derived ±8.85° amplitude. The correlated electronic ground-state scan is retained.
+A gas-phase H₂O bending-mode visualization, developed with Brad Klee and ChatGPT, 28 December 2026. Final documentation revision (after the review of revision 1): the revision-2 LEGO poses depict the oscillating mean angle of a deliberately simple coherent two-state quantum model. This is a harmonic-amplitude / measured-frequency surrogate, not an experiment, a literal nuclear trajectory, an automatically driven LEGO mechanism, or a full anharmonic rovibrational solution. The original arbitrary ±10° excursion has been replaced by a derived ±8.85° amplitude. The correlated electronic ground-state scan is retained.
 
 ## Parts and geometry
 
@@ -18,7 +19,7 @@ A gas-phase H₂O bending-mode visualization, developed with Brad Klee and ChatG
 | 98138 | Red | 2 |
 | 98138 | Light bluish gray | 1 |
 
-The red caps represent electron domains symbolically, not positions of electrons. O is **defined** as the intersection of the four lateral stud axes at (0,10,0) LDraw units in the hub's frame (not the brick body centroid). H is defined as the centre of each cylindrical blue tile halfway through its height (0,4,0) in that tile's local frame. This convention fixes the meaning of the angle; the visible outline is not the angle measurement.
+**Scope:** the red caps are decorative, count-only symbols for oxygen’s two lone pairs. They represent neither physical positions of electrons nor electron-domain directions, orbital axes, orbital shapes, or quantitative red–blue angles. The 90° red-cap separation is a LEGO attachment choice, not a molecular electron-domain angle. The assembly is a scientific cartoon of the H–O–H geometry, not a four-direction electron-density model. O is **defined** as the intersection of the four lateral stud axes at (0,10,0) LDraw units in the hub's frame (not the brick body centroid). H is defined as the centre of each cylindrical blue tile halfway through its height (0,4,0) in that tile's local frame. This convention fixes the meaning of the angle; the visible outline is not the angle measurement.
 
 With the two adjacent lateral stud directions x,z and common roll φ, the blue tile centres relative to O are
 `h1=(a,-b sin φ,-b cos φ)` and `h2=(-b cos φ,-b sin φ,a)`,
@@ -34,6 +35,46 @@ dθ/dφ = -2b(a+b cos φ) sin φ / [(a²+b²) sin θ].
 
 The ideal symmetric roll range is 54.105°–125.895°, before collision or fit constraints. At the CAD design centre θ₀=104.5424°, φ=57.14248° and dθ/dφ=-0.598224 (degree/degree or rad/rad). The CAD target centre is a chosen approximation to the known experimental geometry, not a prediction from the LEGO pieces. Every saved integer pose (72) was independently measured from the evaluated Blender transforms, with a maximum angle residual 0.000015°, fixed bond lengths to 0.000006 LDU, and electron-marker angle 90° to 0.000033°. All 21 pairs of non-mating parts were checked using triangle-surface BVH intersection; none intersected at sampled poses. This does not prove continuous collision-freedom, containment absence, tolerance, clutch, or physical fit. Intended direct mates were excluded. No stand.
 
+## Referee finding: electron markers and symmetry
+
+Claude’s report on revision 1 (commit `e917537`) correctly identified a discrepancy
+if the red caps are interpreted as electron-domain directions: at the nominal pose,
+the four H-to-red angles are 162.05°, 80.38°, 80.38°, 162.05°. The relative
+bisector opposition error and acute interplane angle are both 25.02°; the latter
+would be 90° for the particular idealized C2v four-direction construction.
+The hydrogen-swapping reflection of water does not fix these two decorative red caps.
+
+This is a confirmed property of the LEGO geometry, not a physical feature of water.
+A p orbital has a nodal plane and a spatial distribution, not a point that is a
+lone-pair position. Symmetry-adapted molecular orbitals and localized orbital
+representations need not assign identical geometrical directions to two lone pairs
+(see reference 11). Our red caps do not depict either orbital representation.
+
+We independently read the LDraw transforms and extended the referee’s obstruction
+to all 24 direct-fit assignments of the two adjacent red caps, the two blue
+65578 links and the remaining grey cap on the five studs. For the ideal roll
+linkage on an axis n, h=a n+b u where u is unit and perpendicular to n.
+If either hydrogen stud axis lies in the red-cap plane, the projection of
+h1−h2 along that axis has magnitude at least a−b=20.157 LDU
+(or 2a for opposite studs). It cannot be perpendicular to the red-cap plane,
+as required to swap the hydrogens while fixing each red mark individually.
+If both H stud axes are normal to that plane they must be opposite; the
+smallest possible H–O–H angle is then 2 atan(a/b)=144.105°, outside our
+95.69°–113.39° mean-angle range. This proof assumes the same direct-fit roll
+cone, perpendicular red placements and distinct studs; it is not a claim about all
+possible eight-piece assemblies. The fifth stud has the same 6 LDU port
+offset in the hub CAD.
+
+The refitted CAD audit now measures every H-to-red angle, interplane angle
+and bisector error and archives the negative symmetry result. The minimum
+hydrogen-swap red angle mismatch over the 72 frames is 77.62°.
+We deliberately retain the eight-piece build and the revision-2 video
+unchanged, as their purpose is to illustrate the nuclear bending expectation.
+The 90° cap spacing is decorative and the blue-cap geometry, dipole model,
+frequency and coherent density remain the quantitative content.
+See [the referee report](FromClaude/Referee.md) and [our response](FromClaude/Response.md).
+The referee did not examine revision 2 or this final response.
+
 ## Independent equilibrium geometry prediction
 
 The quantum optimization was initialized at *unequal* r₁=0.99 Å and r₂=1.02 Å with angle 110°, rather than any measured equilibrium geometry. All three internal coordinates were free; no equality constraint or experimental geometry target was used. Using all-electron CCSD(T)/aug-cc-pVTZ, analytic Cartesian nuclear gradients and an exact internal-coordinate Jacobian, BFGS converged after nine energy/gradient evaluations to:
@@ -46,7 +87,15 @@ The quantum optimization was initialized at *unequal* r₁=0.99 Å and r₂=1.02
 | Energy | −76.3575310295 Eh | not compared |
 | Max internal gradient | 5.88e−7 Eh/Bohr or Eh/rad | optimizer target <2e−6 |
 
-Compared to the two spectroscopy analyses, the angular deviation is approximately 0.10–0.18°, and the bond length deviation is 0.00045–0.00165 Å. These are method/basis-limited predictions, not a certified uncertainty interval. The final geometry is a converged stationary point from the given start; no full correlated Hessian classification, basis-limit extrapolation, or independent electronic-structure implementation has been run. The CCSD(T) gradient solver emitted Krylov residual warnings at approximately 1e−8 (requested 1e−9); the final internal gradients are much smaller than the BFGS threshold but the warnings are retained in geometry_run.log. The fast verifier checks the internal-coordinate Jacobian against finite differences of coordinates and replays the internal gradient from saved Cartesian gradients.
+Compared to the two spectroscopy analyses, the angular deviation is approximately 0.10–0.18°, and the bond length deviation is 0.00045–0.00165 Å for this specific treatment only. These are differences, not uncertainty estimates. Claude independently confirmed a stationary minimum with positive harmonic frequencies (same PySCF implementation, new driver). The reviewer also reported sensitivity to the treatment of core correlation:
+
+| Treatment (referee-reported comparison) | r(OH) / Å | angle / ° |
+|---|---:|---:|
+| All-electron aug-cc-pVTZ | 0.95885 | 104.342 |
+| All-electron aug-cc-pCVTZ on O | 0.96057 | 104.289 |
+| Frozen-core aug-cc-pVTZ | 0.96158 | 104.180 |
+
+The bond-length shifts are comparable to or larger than the original discrepancies with spectroscopy. No basis-limit extrapolation or independent electronic-structure implementation was performed. The referee results use new driver code on the same PySCF integral and coupled-cluster library; their raw driver and trace are not in our packet. The CCSD(T) gradient solver emitted Krylov residual warnings at approximately 1e−8 (requested 1e−9); the final internal gradients are much smaller than the BFGS threshold but the warnings are retained in geometry_run.log. The fast verifier checks the internal-coordinate Jacobian against finite differences of coordinates and replays the internal gradient from saved Cartesian gradients.
 
 The movie intentionally retains the chosen CAD centre 104.5424° and r=0.957848 Å for the dipole scan; the independent optimized geometry is reported here, **not passed off as the animation's imposed geometry**. The CAD centre differs by 0.20° from the correlated minimum. The calculation is already within a small fraction of the 17.70° peak-to-peak visual excursion, and the chosen nominal angle is close to the spectroscopic geometry. This makes the model quantitatively useful as an illustration without implying exact equilibrium prediction.
 
@@ -113,11 +162,11 @@ At each fixed equal bond length r=0.957848 Å, the water geometry is O=(0,0,0), 
 | 104.5424° | 2.0251 D | 1.8421 D |
 | 114.5424° | 1.8561 D | 1.6862 D |
 
-The original RHF dipole overestimated the semiempirical spectroscopic equilibrium estimate 1.85704 D by 9.05%; the correlated result is 0.81% lower than that estimate (ground-vibrational-state measured value is 1.85498 D, a distinct quantity). The dipole slope at fixed r is −0.014650 D/degree (1° central difference); with 2° step it is −0.014652 D/degree. This is not a full normal-mode derivative: a real ν₂ eigenvector has some symmetric bond length change. The original RHF Hessian, at the chosen rather than method-optimized geometry, gave dr/dθ≈−0.000510 Å/° for each bond; this is evidence of small coupling, not a high-accuracy value. The free molecule's O also moves to keep the centre of mass fixed; the animation fixes O and the bisector for ease of viewing.
+At nominal geometry the original RHF entry is 2.0251 D and the correlated TZ entry is 1.8421 D, versus the semiempirical equilibrium estimate 1.85704 D (ground-vibrational-state measured value 1.85498 D is distinct). These RHF and correlated entries change both method and basis: Claude reports the same-basis HF value ~1.983 D, so the basis shift is ~−0.042 D and the correlation shift ~−0.141 D. Claude also reports an all-electron aug-cc-pVQZ dipole 1.8522 D at the CAD geometry (shift +0.0101 D versus TZ). This basis sensitivity precludes inferring sub-percent predictive accuracy from agreement at a single basis. The existing animation consistently uses the TZ scan and linearized derivative; the QZ reference point alone does not provide a QZ slope. The dipole slope at fixed r is −0.014650 D/degree (1° central difference); with 2° step it is −0.014652 D/degree. This is not a full normal-mode derivative: a real ν₂ eigenvector has some symmetric bond length change. The original RHF Hessian, at the chosen rather than method-optimized geometry, gave dr/dθ≈−0.000510 Å/° for each bond; Claude reports −0.00056 Å/° at CCSD(T), consistent with a small stretching component; neither value is a replacement for a complete anharmonic nuclear calculation. The free molecule's O also moves to keep the centre of mass fixed; the animation fixes O and the bisector for ease of viewing.
 
 The mean of the ±F total energies estimates zero-field energy to O(F²); central angle differences give a curvature of 0.159702 Eh/rad² at θ₀ (1°), 0.159696 (2°). Fixed-r effective inertia is
 `Iθ = mH r²/2 [1 − 2mH/(mO+2mH) sin²(θ/2)]`.
-Using isotope masses 1.007825 u and 15.994915 u, this is 0.429959 u Å². Thus the constrained harmonic wavenumber sqrt(curvature/Iθ)/(2πc) ≈1657.86 cm⁻¹, versus experimental harmonic 1647.8–1649 cm⁻¹ and fundamental 1594.7 cm⁻¹. The former comparison is meaningful at the harmonic level; the latter differs by anharmonicity and mode coupling. The original RHF Hessian had 1808.95 cm⁻¹. The lowest-order intensity estimate using the fixed-r derivative and inertia is 69.24 km/mol against NIST CCCBDB 62.5 km/mol; this is a useful independent order-of-magnitude/10.8% check, not a full anharmonic intensity prediction. A linear fixed-r harmonic transition dipole estimate is 0.132 D. Revision 1 displayed the electronic dipole at a prescribed geometry; revision 2 uses its linearization to approximate the coherent mean dipole. The 0.132 D fixed-r measured-frequency estimate is retained as a separate cross-check, not the revision-2 amplitude.
+Using isotope masses 1.007825 u and 15.994915 u, this is 0.429959 u Å². Thus the constrained harmonic wavenumber sqrt(curvature/Iθ)/(2πc) ≈1657.86 cm⁻¹, versus experimental harmonic 1647.8–1649 cm⁻¹ and fundamental 1594.7 cm⁻¹. The former comparison is meaningful at the harmonic level; the latter differs by anharmonicity and mode coupling. The original RHF Hessian had 1808.95 cm⁻¹. Claude reports a full three-internal-coordinate CCSD(T) harmonic Hessian at the optimized geometry with frequencies 3838.8, **1641.4** and 3942.8 cm⁻¹, obtained by central differences of analytic gradients (0.005 Å, 0.5°). These are reviewer calculations, not recomputed here. The 1641.4 cm⁻¹ bend is distinct from the constrained 1657.86 cm⁻¹ result, from the published-force-constant 1649.21 cm⁻¹ prediction, and from the measured 1594.7 cm⁻¹ timing target. The lowest-order intensity estimate using the fixed-r derivative and inertia is 69.24 km/mol against NIST CCCBDB 62.5 km/mol; this is an approximate band-strength comparison, not a full anharmonic intensity prediction. Claude reports 71.3 km/mol along the full ν₂ mode and 69.0 km/mol for the fixed-r estimate at the same optimized geometry. The reviewer did not verify the experimental NIST value against primary sources. A linear fixed-r harmonic transition dipole estimate is 0.132 D. Revision 1 displayed the electronic dipole at a prescribed geometry; revision 2 uses its linearization to approximate the coherent mean dipole. The 0.132 D fixed-r measured-frequency estimate is retained as a separate cross-check, not the revision-2 amplitude.
 
 ## Files and reproduction
 
@@ -131,13 +180,16 @@ Using isotope masses 1.007825 u and 15.994915 u, this is 0.429959 u Å². Thus t
 - verify.py, verification.json: fast numerical replay (NumPy, SciPy).
 - rebuild_motion.py: regenerate the kinematics from the roll formula in a new Blend file.
 - geometry_run.log, finite_field_run.log: run logs, including solver warnings.
-- REFEREE.md: independent review questions and reproduction instructions.
+- REFEREE.md: review questions and reproduction instructions.
+- FromClaude/Referee.md, FromClaude/Response.md: the provided referee report and author response.
+- marker_symmetry.py, marker_symmetry.json: separate LDraw measure and direct-fit port-assignment obstruction.
 - compose.py, render_frames.py: renderer, using Blender 4.3.2, Pillow, NumPy, SciPy, FFmpeg, DejaVu Sans fonts.
 
 Run from this directory:
 ```sh
 python -m pip install numpy scipy pillow pyscf==2.15.1
 python coherent_model.py
+python marker_symmetry.py
 python verify.py
 # slower independent reproduction:
 python correlated.py
@@ -164,3 +216,4 @@ The quantum code uses no proprietary chemical parameter fitted to the experiment
 8. Stillinger, *Theory and Molecular Models for Water*, Advances in Chemical Physics 31 (1975), eqs. (2.13–2.15): https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper79.pdf#page=10
 9. *A Refined Potential Energy Surface for the Electronic Ground State of the Water Molecule*, J. Mol. Spectrosc. (1994): https://doi.org/10.1006/jmsp.1994.1277
 10. Aieta et al., J. Chem. Phys. 153, 214117 (2020), Fig. 3, comparison of anharmonic angular distributions: https://doi.org/10.1063/5.0031391 . This motivates future refinement; its angular peak positions are not used as motion bounds.
+11. *An examination of the nature of localized molecular orbitals and their value in understanding various phenomena that occur in organic chemistry*, J. Mol. Model. (2018), water example: https://doi.org/10.1007/s00894-018-3880-8

@@ -6,6 +6,7 @@ from scipy.interpolate import PchipInterpolator
 from scipy.constants import c,hbar,physical_constants
 P=Path(__file__).resolve().parent
 from coherent_model import result as coherent
+from marker_symmetry import result as markers
 archived=json.loads((P/"coherent_model.json").read_text())
 assert abs(archived["amplitude_deg"]-coherent["amplitude_deg"])<1e-10
 assert abs(archived["linearized_dipole_amplitude_D"]-coherent["linearized_dipole_amplitude_D"])<1e-10
@@ -18,6 +19,15 @@ assert d['max_joint_alignment_error_ldu']<1e-4
 assert d['electron_angle_max_error_deg']<5e-5
 assert np.ptp(d['OH_range_ldu'])<1e-4
 assert not d['nonmating_surface_intersections']
+# Acknowledge the negative symmetry test, do not pretend it passes.
+# The symbol-only interpretation is a scope decision, not a correction to the geometry.
+reported=d['marker_geometry']['nominal_pose']
+nominal=markers['nominal_static_LDraw']
+for key,val in reported.items():
+ assert np.max(np.abs(np.asarray(val)-np.asarray(nominal[key])))<1e-4
+assert d['marker_geometry']['min_H_swap_angle_mismatch_deg']>77
+assert markers['candidate_assignments']==24
+assert markers['opposing_port_min_HOH_deg']>theta0+A
 # Analytic symmetric-roll family from LDraw transform.
 T=np.array([-10.0104,19.6673,0.])+np.array([0,4.,0])
 a=6+T@np.array([-1,1,0])/np.sqrt(2)
@@ -92,6 +102,6 @@ assert abs(opt['r_angstrom'][0]-opt['r_angstrom'][1])<1e-5
 assert abs(opt['theta_deg']-104.5)<.3
 f_phys=1594.7*100*c
 sigma=math.sqrt(hbar/(2*I_si*2*math.pi*f_phys))
-result=dict(coherent_model=coherent,theta_range_deg=theta_range.tolist(),roll_at_nominal_deg=float(np.rad2deg(ph)),dtheta_droll=float(deriv),display_period_s=3.,physical_period_fs=1e15/f_phys,slowdown_ratio=3*f_phys,nominal_dipole_D=mu(0),electronic_scan_dipole_range_D=[mu(10),mu(-10)],field_step_delta_D=field_diff,coarse_interpolation_holdout_max_D=interp_error,basis_check_DZ={str(k):v['mu_debye'] for k,v in dz.items()},dipole_derivative_and_energy_curvature=derivatives,fixed_r_inertia_amu_A2=I,fixed_r_measured_frequency_angular_rms_deg=math.degrees(sigma),fixed_r_measured_frequency_linear_transition_dipole_D=abs(derivatives['1']['dipole_D_per_deg'])*math.degrees(sigma),cad_max_sampled_angle_error_deg=d['max_angle_error_deg'],cad_nonmating_collisions=len(d['nonmating_surface_intersections']),optimized_geometry={k:opt[k] for k in ('r_angstrom','theta_deg','energy_Eh','max_internal_gradient','converged')})
+result=dict(marker_geometry=d["marker_geometry"],marker_port_assignment_obstruction=markers,coherent_model=coherent,theta_range_deg=theta_range.tolist(),roll_at_nominal_deg=float(np.rad2deg(ph)),dtheta_droll=float(deriv),display_period_s=3.,physical_period_fs=1e15/f_phys,slowdown_ratio=3*f_phys,nominal_dipole_D=mu(0),electronic_scan_dipole_range_D=[mu(10),mu(-10)],field_step_delta_D=field_diff,coarse_interpolation_holdout_max_D=interp_error,basis_check_DZ={str(k):v['mu_debye'] for k,v in dz.items()},dipole_derivative_and_energy_curvature=derivatives,fixed_r_inertia_amu_A2=I,fixed_r_measured_frequency_angular_rms_deg=math.degrees(sigma),fixed_r_measured_frequency_linear_transition_dipole_D=abs(derivatives['1']['dipole_D_per_deg'])*math.degrees(sigma),cad_max_sampled_angle_error_deg=d['max_angle_error_deg'],cad_nonmating_collisions=len(d['nonmating_surface_intersections']),optimized_geometry={k:opt[k] for k in ('r_angstrom','theta_deg','energy_Eh','max_internal_gradient','converged')})
 (P/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2));print('PASS')

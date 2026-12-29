@@ -1,6 +1,7 @@
 0 Water molecule - eight piece capped lateral stud model
 0 Name: Water_Eight_Piece.ldr
 0 Author: Brad Klee / ChatGPT
+0 // Red caps identify two lone pairs only; not physical electron-domain directions.
 0 // Grey 98138 cap attached to fifth stud. Nominal HOH 104.5424 degrees.
 1 71 0 0 0 1 0 0 0 1 0 0 0 1 4733.dat
 1 71 26.98530292 4.263941539 -3.704793129 0.7071067812 -0.7071067812 0 0.5939854882 0.5939854882 -0.542551822 0.3836420724 0.3836420724 0.8400223333 65578.dat
