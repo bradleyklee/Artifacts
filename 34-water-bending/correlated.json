@@ -1,0 +1,155 @@
+[
+  {
+    "theta": 104.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35767366789514,
+    "energy_minus": -76.3573837772611,
+    "mu_debye": 1.8420712415436387,
+    "hf_mu_debye": 1.9825736991549487
+  },
+  {
+    "theta": 94.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35519174036166,
+    "energy_minus": -76.35488009206132,
+    "mu_debye": 1.9803274205114574,
+    "hf_mu_debye": 2.139675145206463
+  },
+  {
+    "theta": 114.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35529565826732,
+    "energy_minus": -76.35503029820687,
+    "mu_debye": 1.6861949943299077,
+    "hf_mu_debye": 1.8088254598690683
+  },
+  {
+    "theta": 99.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.3570921790185,
+    "energy_minus": -76.35679109615425,
+    "mu_debye": 1.9131907706584386,
+    "hf_mu_debye": 2.0629636932011266
+  },
+  {
+    "theta": 109.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35703897698157,
+    "energy_minus": -76.35676097045327,
+    "mu_debye": 1.766555281974162,
+    "hf_mu_debye": 1.8980360307221407
+  },
+  {
+    "theta": 102.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35759283501255,
+    "energy_minus": -76.35729838822078,
+    "mu_debye": 1.8710227361691754,
+    "hf_mu_debye": 2.0151997296185873
+  },
+  {
+    "theta": 106.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35755986084725,
+    "energy_minus": -76.3572746370459,
+    "mu_debye": 1.812416477690253,
+    "hf_mu_debye": 1.9492846535610269
+  },
+  {
+    "theta": 103.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.3576579973966,
+    "energy_minus": -76.35736581512174,
+    "mu_debye": 1.8566331665079303,
+    "hf_mu_debye": 1.9989676012590374
+  },
+  {
+    "theta": 105.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35764067660803,
+    "energy_minus": -76.35735310527055,
+    "mu_debye": 1.827333581942927,
+    "hf_mu_debye": 1.9660140653243021
+  },
+  {
+    "theta": 97.0424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35631316101794,
+    "energy_minus": -76.35600672095357,
+    "mu_debye": 1.9472323819561712,
+    "hf_mu_debye": 2.101752544216553
+  },
+  {
+    "theta": 112.0424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0002,
+    "energy_plus": -76.35629886932523,
+    "energy_minus": -76.35602708632372,
+    "mu_debye": 1.7270087137649246,
+    "hf_mu_debye": 1.8540495303764086
+  },
+  {
+    "theta": 104.5424,
+    "basis": "aug-cc-pvtz",
+    "field": 0.0001,
+    "energy_plus": -76.3576010548142,
+    "energy_minus": -76.35745610948528,
+    "mu_debye": 1.8420713927074703,
+    "hf_mu_debye": 1.9825737840378648
+  },
+  {
+    "theta": 104.5424,
+    "basis": "aug-cc-pvdz",
+    "field": 0.0002,
+    "energy_plus": -76.27617120645309,
+    "energy_minus": -76.27588039783538,
+    "mu_debye": 1.8479044459293485,
+    "hf_mu_debye": 1.9986472726385014
+  },
+  {
+    "theta": 94.5424,
+    "basis": "aug-cc-pvdz",
+    "field": 0.0002,
+    "energy_plus": -76.2736973514857,
+    "energy_minus": -76.27338542476757,
+    "mu_debye": 1.982096589079256,
+    "hf_mu_debye": 2.1540068708626925
+  },
+  {
+    "theta": 114.5424,
+    "basis": "aug-cc-pvdz",
+    "field": 0.0002,
+    "energy_plus": -76.27372545011353,
+    "energy_minus": -76.27345854928976,
+    "mu_debye": 1.6959855686744745,
+    "hf_mu_debye": 1.8265159462598102
+  },
+  {
+    "theta": 103.5424,
+    "basis": "aug-cc-pvdz",
+    "field": 0.0002,
+    "energy_plus": -76.2761596392398,
+    "energy_minus": -76.27586660297666,
+    "mu_debye": 1.8620597206818272,
+    "hf_mu_debye": 2.0148668686675886
+  },
+  {
+    "theta": 105.5424,
+    "basis": "aug-cc-pvdz",
+    "field": 0.0002,
+    "energy_plus": -76.27613352850742,
+    "energy_minus": -76.27584497530744,
+    "mu_debye": 1.8335726958015552,
+    "hf_mu_debye": 1.9822608572076168
+  }
+]

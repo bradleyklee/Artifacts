@@ -1,0 +1,66 @@
+{
+  "theta_range_deg": [
+    54.10495884254073,
+    125.89504115745927
+  ],
+  "roll_at_nominal_deg": 57.14247804060969,
+  "dtheta_droll": -0.5982243056556149,
+  "display_period_s": 3.0,
+  "physical_period_fs": 20.91704365699831,
+  "slowdown_ratio": 143423709831780.0,
+  "nominal_dipole_D": 1.8420712415436387,
+  "dipole_range_D": [
+    1.6861949943299077,
+    1.9803274205114574
+  ],
+  "field_step_delta_D": 1.511638316742392e-07,
+  "coarse_interpolation_holdout_max_D": 1.8625090020041313e-05,
+  "basis_check_DZ": {
+    "0.0": 1.8479044459293485,
+    "-10.0": 1.982096589079256,
+    "10.0": 1.6959855686744745,
+    "-1.0": 1.8620597206818272,
+    "1.0": 1.8335726958015552
+  },
+  "dipole_derivative_and_energy_curvature": {
+    "1": {
+      "dipole_D_per_deg": -0.014649792282501628,
+      "curvature_Eh_per_rad2": 0.15970182477189326,
+      "constrained_harmonic_cm-1": 1657.8552684873653,
+      "double_harmonic_intensity_km_per_mol": 69.24208542198859
+    },
+    "2": {
+      "dipole_D_per_deg": -0.014651564619730606,
+      "curvature_Eh_per_rad2": 0.15969588438183988,
+      "constrained_harmonic_cm-1": 1657.824434780412,
+      "double_harmonic_intensity_km_per_mol": 69.25884030107682
+    },
+    "5": {
+      "dipole_D_per_deg": -0.014663548868427667,
+      "curvature_Eh_per_rad2": 0.15965388365603475,
+      "constrained_harmonic_cm-1": 1657.6064128550868,
+      "double_harmonic_intensity_km_per_mol": 69.37218718841373
+    },
+    "10": {
+      "dipole_D_per_deg": -0.014706621309077484,
+      "curvature_Eh_per_rad2": 0.15949681114935346,
+      "constrained_harmonic_cm-1": 1656.7908095682037,
+      "double_harmonic_intensity_km_per_mol": 69.78033093775964
+    }
+  },
+  "fixed_r_inertia_amu_A2": 0.42995942250443325,
+  "ground_state_angular_rms_deg": 8.98395665419149,
+  "linear_transition_dipole_D": 0.13161309885890363,
+  "cad_max_sampled_angle_error_deg": 1.5785191223471884e-05,
+  "cad_nonmating_collisions": 0,
+  "optimized_geometry": {
+    "r_angstrom": [
+      0.9588509281760109,
+      0.9588505834561121
+    ],
+    "theta_deg": 104.34247573584007,
+    "energy_Eh": -76.35753102952535,
+    "max_internal_gradient": 5.880477054434969e-07,
+    "converged": true
+  }
+}

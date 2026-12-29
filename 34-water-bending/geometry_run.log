@@ -1,0 +1,37 @@
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.516e-09 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.99, 1.02] 110.0 -76.3522857805839 [0.03065574 0.05338103 0.01974141] sec 31.79
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 5.577e-09 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9737776833918643, 0.9917519732626063] 105.47560222089372 -76.35627132173586 [0.01478443 0.03063365 0.00585908] sec 30.06
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.137e-08 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9579601009915848, 0.9592614420160679] 102.66869312670734 -76.35746026359166 [-0.00186215 -0.00051029 -0.00477353] sec 30.57
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.149e-08 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9593689162608791, 0.9606982125427944] 103.70315985414511 -76.35751907019 [ 0.00015766  0.00152637 -0.0016534 ] sec 27.14
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.139e-08 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9591479745402414, 0.9592523862827479] 104.28519787927195 -76.35753075181525 [ 0.00026887  0.00037705 -0.00011849] sec 32.71
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.138e-08 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9589314690423938, 0.9588504089523326] 104.34188355821209 -76.35753102330202 [ 8.22067940e-05 -1.95741995e-06  3.00928180e-06] sec 29.94
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.138e-08 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9588788492377459, 0.9588364996299394] 104.3421883477299 -76.3575310285656 [ 2.84585280e-05 -1.55228533e-05 -1.14158771e-07] sec 29.37
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.138e-08 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9588523886864232, 0.9588465559281473] 104.34232352430112 -76.3575310295046 [ 1.23028137e-06 -4.82756029e-06 -7.16542052e-07] sec 31.45
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.138e-08 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+[0.9588509281760109, 0.9588505834561121] 104.34247573584007 -76.35753102952535 [-2.30028475e-07 -5.88047705e-07 -1.37886360e-07] sec 29.26
+Optimization terminated successfully. [0.9588509281760109, 0.9588505834561121] 104.34247573584007 5.880477054434969e-07

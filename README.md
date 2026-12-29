@@ -390,3 +390,7 @@ reference. The artifact contains [source, derivations and AI referee reports](33
 reproducible numerical tests, and citations to prior oscillator research.
 Uniform adiabatic/RG asymptotics, comparative efficiency and physical lab
 validation remain open; no human peer review or priority claim is implied.
+
+## 34. water-bending
+
+[Water in eight LEGO pieces](34-water-bending/README.md) combines a nominal CAD linkage with a slow-motion gas-phase water bending visualization. It retains an independent all-electron CCSD(T)/aug-cc-pVTZ geometry optimization, finite-field dipoles, a harmonic curvature check, 72 sampled CAD pose checks, and a reproducible numerical replay. The animation uses the measured fundamental and a prescribed fixed-bond ±10° bend; physical fit and a full coupled anharmonic calculation are unverified. [Referee packet](34-water-bending/Water_Bending_Referee.zip) for independent review.
