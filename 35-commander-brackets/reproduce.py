@@ -56,8 +56,26 @@ def verify(work):
         equal(revised/name,rev/"report"/name)
     with (revised/"rankings.csv").open() as f:
         assert all(r["matched_n"]=="9" for r in csv.DictReader(f))
+    # Reconstruct the primary analysis from the current reviewed corpus.
+    latest=work/"report-study"; study=E/"current"
+    with (study/"observations.csv").open() as f:
+        final=list(csv.DictReader(f))
+    with (study/"collection_observations.csv").open() as f:
+        reviewed=list(csv.DictReader(f))
+    keys={(r["tool"],r["deck_id"]) for r in reviewed}
+    assert len(keys)==len(reviewed)
+    assert final==[r for r in updated if (r["tool"],r["deck_id"]) not in keys]+reviewed
+    assert len(final)==105 and sum(r["status"]=="valid" for r in final)==83
+    assert sum(r["status"]=="floor_only" for r in final)==5
+    run("report.py","matrix","--prepared",current,"--observations",study/"observations.csv","--out",latest)
+    run("additions/rankings.py","--ratings",latest/"ratings.csv","--out",latest/"rankings.csv")
+    run("current/floor_table.py","--observations",study/"observations.csv","--ratings",latest/"ratings.csv","--out",latest/"floor_scores.csv")
+    for name in ("ratings.csv","rankings.csv","power_scores.csv","status_matrix.csv","floor_scores.csv","REPORT.md"):
+        equal(latest/name,study/"report"/name)
+    with (latest/"rankings.csv").open() as f:
+        assert all(r["matched_n"]=="11" for r in csv.DictReader(f))
     run("-m","unittest","-v")
-    print("PASS: original 88 attempts, 70 usable ratings, 10 matched; revised 86 attempts, 69 usable ratings, 9 matched. Ten reproduced files byte-identical; other deck snapshots and observations unchanged; Golden Spiral paired brackets unchanged; nine tests executed.")
+    print("PASS: 105 attempted pairs, 83 usable ratings, 11 matched checkers, 5 separately verified floor-only results; current and historical report files byte-identical; example inputs and regression tests pass.")
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path,help="Optional fresh output directory to retain rebuilt inputs and matrix")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the proposal PDF from the current revision matrix. No online calls."""
+"""Generate the proposal PDF from the reviewed observation matrix. No online calls."""
 import csv, math, sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -59,8 +59,9 @@ def call(s):
     story.append(t);story.append(Spacer(1,8))
 def page():story.append(PageBreak())
 def read(file):return list(csv.DictReader(open(DATA/file,encoding='utf-8')))
-ratings=read('revision_2026-12-31/report/ratings.csv'); rankings=read('revision_2026-12-31/report/rankings.csv')
+ratings=read('current/report/ratings.csv'); rankings=read('current/report/rankings.csv')
 registry=read('registry.csv'); byname={r['name']:r for r in registry}
+observations=read('current/observations.csv'); valid=sum(r['status']=='valid' for r in observations); floor_only=sum(r['status']=='floor_only' for r in observations); matched=sum(all(r[d] for d in r if d!='checker') for r in ratings)
 decks=['Seedco','Telefon Sothera','Golden Spiral','Complex Industries','Universal Computer','Hyperdrive']
 rank={r['deck']:r for r in rankings}
 manifest={r['deck']:r for r in read('decks_current.csv')}
@@ -76,23 +77,23 @@ for r in ratings:
     rows.append([link(r['checker'],byname[r['checker']]['url']),*vals])
 for label,key in [('Matched mean','matched_average'),('Matched SD','matched_sample_sd'),('All usable mean','all_average'),('All usable SD','all_sample_sd'),('Usable ratings (n)','all_n')]:
     rows.append([f'<b>{label}</b>',*[f'<b>{float(rank[d][key]):.2f}</b>' if key!='all_n' else rank[d][key] for d in decks]])
-table(rows,[115,55,66,64,72,72,72],small=True,extra=[('LINEABOVE',(0,14),(-1,14),1,TEAL),('BACKGROUND',(0,14),(-1,15),HexColor('#DDECE7'))])
-add('Nine matched checkers: comparable across all six decks. Explicit ranges use midpoints only for summary statistics; SD is the sample dispersion across tools, not uncertainty about win probability. A dash denotes no validated rating. Hyperdrive is historical, not in the five-deck active roster.','small')
-add('Observed extremes: Complex Industries ranges from 1-2 to 5; Universal Computer is rated 2.78 on average by the matched panel, despite its owner’s reported turn-five combo target with mulligans. This motivates validation rather than proving an error.','small')
+table(rows,[115,55,66,64,72,72,72],small=True,extra=[('LINEABOVE',(0,len(ratings)+1),(-1,len(ratings)+1),1,TEAL),('BACKGROUND',(0,len(ratings)+1),(-1,len(ratings)+2),HexColor('#DDECE7'))])
+add(f'{matched} matched checkers: comparable across all six decks. Explicit ranges use midpoints only for summary statistics; SD is the sample dispersion across tools, not uncertainty about win probability. A dash denotes no validated rating. Explicit floor-only results (Manaforge) are reported separately in the data. Hyperdrive is historical.','small')
+add(f'Observed extremes: Complex Industries ranges from 1-2 to 5; Universal Computer is rated {float(rank["Universal Computer"]["matched_average"]):.2f} on average by the matched panel, despite its owner’s reported turn-five combo target with mulligans. This motivates validation rather than proving an error.','small')
 # Page 2
 page(); heading('2  |  DATA AND LINKS','How to repeat the comparison')
-add('Six current 100-card snapshots (including the commander) and the superseded Golden Spiral snapshot are archived. The final update reran Golden Spiral only: eight cards exchanged, nine identical bracket ratings; MTG Insider returned no fresh result. The archive contains reviewed observations and source URLs, not raw browser snapshots.')
+add('Six frozen 100-card decklists, including their commanders, define the sample. The five active lists and one historical list illustrate a range of strategies, not a representative population. Results are transcribed from reviewed checker outputs and tied to exact input hashes and source links.')
 h('Deck sources')
 deckrows=[['Deck','Commander','Status']]
 for d in decks:
     m=manifest[d];deckrows.append([link(d,m['source']),escape(m['commander']),'Archived' if d=='Hyperdrive' else 'Active'])
 table(deckrows,[142,300,74],small=True)
 h('Checker directory')
-add('The linked names in the main rating table open the 13 services that produced at least one validated rating. A wider inventory was also considered. These are discovery or partial-result links, not additional usable ratings.','small')
+add(f'The linked names in the main rating table open the {len(ratings)} services that produced at least one validated rating. Other tools may provide floors, partial results, or supporting evidence rather than usable bracket verdicts.','small')
 others=[r for r in registry if r['name'] not in byname.keys() or r['name'] not in {x['checker'] for x in ratings}]
 # two columns, each tool is a separate link and description.
 cells=[]
-labels={'playgroup':'Partial: combo detection unavailable','draftsim':'No verified result','managrove':'Blocked by verification','deckcheck':'Account / credit route','arcane_foundry':'Account route','arcane_tutor':'Navigation timeout','deckflow':'Discovered; unverified','iluro':'Partial: external-analysis error','manaforge':'Discovered; unverified','spellbook':'Combo evidence, not ranking','moxfield':'Native display; not independent'}
+labels={'playgroup':'Partial: combo detection unavailable','draftsim':'No verified result','managrove':'Blocked by verification','deckcheck':'Account / credit route','arcane_foundry':'Account route','arcane_tutor':'Navigation timeout','deckflow':'Discovered; unverified','iluro':'Partial: external-analysis error','manaforge':'Five verified auto floors; kept separate','spellbook':'Combo evidence, not ranking','moxfield':'Native display; not independent'}
 for r in others:
     cells.append(link(r['name'],r['url'])+'<br/><font color="#5F7174">'+escape(labels.get(r['id'],r['evidence']))+'</font>')
 directory=[['Additional service','Additional service']]
@@ -100,7 +101,7 @@ for i in range(0,len(cells),2):directory.append([cells[i],cells[i+1] if i+1<len(
 table(directory,[258,258],small=True)
 h('Collection protocol')
 add('Normalize printing aliases and remove sideboards; verify commander identity and card count where exposed; generate checker-specific text or encoded URL. Reject wrong-commander, incomplete, blocked or no-result attempts. Preserve deck hashes, dates, native scores, and rule floors as separate fields. CommanderSalt uses a mutable source URL; the local Python browser adapters have not all been tested end-to-end. Live browser results were manually reviewed.','small')
-add('Current coverage: 69 usable ratings across 86 attempted tool-deck pairs. Golden Spiral: 9/13 usable, from a 13-tool rerun. Earlier observations remain archived. No multiplayer outcome data were collected.','small')
+add(f'Coverage: {valid} usable verdicts out of {len(observations)} attempted tool-deck pairs; {matched} complete checker rows. {floor_only} explicit Manaforge floors are preserved separately. Missing, partial, stale, wrong-commander and rate-limited results are excluded. No multiplayer outcome data were collected.','small')
 # Page 3
 page();heading('3  |  MATHEMATICAL MODEL','From turn clocks to performance')
 h('Why a floor and a mean are insufficient')
@@ -161,7 +162,7 @@ add('Example: 40 active decks and ten four-player games each week yield 40 deck-
 h('Recommended sequence')
 add('First, publish a reference manifest, test protocol, baseline checker corpus and open evaluation API. Second, run a small paid or opt-in controlled pod pilot. Third, compare rule floors, turn features and learned estimates on held-out games; only then set stable international percentiles. Fourth, distribute a lightweight LGS roster and opt-in outcome logger. Simulation may reduce marginal cost but requires a validated rules engine and decision policies; budget compute separately from engine development.')
 h('Reproduction')
-add('The accompanying source archive includes the frozen historical and revised collections, manifests, transcribed observations and scripts. Run python3 reproduce.py from the artifact directory; both rating tables are checked against archived CSVs. Nine offline regression tests pass. The PDF is generated from the same rating CSV, not retyped scores. No external tool endorsements or affiliations are implied.','small')
+add('The accompanying repository includes frozen decklists, manifests, transcribed observations, example checker inputs and scripts. Run python3 reproduce.py from the artifact directory to regenerate and verify the rating, floor and native-score tables. Ten offline regression tests pass. The PDF is generated from the same rating CSV, not retyped scores. No external tool endorsements or affiliations are implied.','small')
 
 def footer(c,doc):
     c.saveState();c.setStrokeColor(LINE);c.line(48,42,564,42)

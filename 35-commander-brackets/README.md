@@ -1,81 +1,78 @@
 # 35. Commander brackets
 
-**[Read the five-page proposal](Commander_Bracket_Proposal.pdf)** · **[Rating table](evidence/revision_2026-12-31/report/ratings.csv)** · **[Rankings and standard deviations](evidence/revision_2026-12-31/report/rankings.csv)** · **[Checker inventory and input examples](TOOLS.md)**
+**[Read the five-page proposal](Commander_Bracket_Proposal.pdf)** · **[Rating table](evidence/current/report/ratings.csv)** · **[Rankings and standard deviations](evidence/current/report/rankings.csv)** · **[Checker directory and inputs](TOOLS.md)**
 
-Can an ordinal Commander bracket predict actual performance in randomized four-player pods? This experiment compares public deck checkers on six current frozen 100-card lists (five active, one historical), plus the superseded Golden Spiral snapshot. Its purpose is to measure disagreement and make the comparison replicable, not to endorse any particular checker or claim that its score is a measured win rate. The proposal discusses a Gaussian-calibrated reference library, multiplayer outcomes, posterior inference, and WotC/local-game-store deployment.
+Can an ordinal Commander bracket predict actual performance in randomized four-player pods? A rules floor describes eligibility, and a goldfish turn clock describes speed under specified assumptions. Neither measures four-player win probability on its own. This study compares online deck ratings and proposes an international, performance-calibrated reference library with a separate local-game-store meta monitor.
 
-## 1. Replay the experiment offline
+## Results
 
-Python 3.10+ is sufficient; no API keys, third-party packages, or network requests are required.
+Six frozen 100-card decklists (five active decks and one historical deck) were evaluated against available public tools. The collection contains **83 usable bracket verdicts from 15 services**, covering 105 distinct attempted tool–deck pairs. Eleven checkers returned usable verdicts for all six decks; an additional five explicit Manaforge floors are retained separately.
+
+The means and sample standard deviations below use the same eleven checkers for each deck. Explicit ordinal ranges are represented by their midpoint for this descriptive calculation only.
+
+| Deck | Mean | SD | Status |
+| --- | ---: | ---: | --- |
+| Seedco | 3.82 | 0.40 | Active |
+| Telefon Sothera | 3.55 | 0.52 | Active |
+| Golden Spiral | 3.36 | 0.50 | Active |
+| Complex Industries | 2.73 | 0.93 | Active |
+| Universal Computer | 2.64 | 0.71 | Active |
+| Hyperdrive | 3.27 | 0.79 | Historical |
+
+The [full checker-by-deck matrix](evidence/current/report/ratings.csv), [reviewed status matrix](evidence/current/report/status_matrix.csv), [explicit floors](evidence/current/report/floor_scores.csv), and [native power scores](evidence/current/report/power_scores.csv) preserve different kinds of information instead of converting everything to a single score. Means and SD describe ratings and disagreement, not a calibrated strength scale.
+
+## Reproduce the experiment
+
+Python 3.10+ is sufficient for the offline replay; no API keys, third-party packages, or network requests are required.
 
 ```sh
 cd 35-commander-brackets
 python3 reproduce.py
-# Optional: retain the regenerated dataset and reports in a new directory.
+# Or keep regenerated inputs and tables in a fresh directory:
 python3 reproduce.py --out replay
 ```
 
-The replay regenerates every per-tool input for all six archived lists, builds the rating, status, native-score and ranking tables, and checks them byte-for-byte against the retained results. It also checks eleven example payloads and the frozen deck record and runs nine unit tests. It verifies both the original (88 attempted pairs, 70 usable, 10 complete checker rows) and revised (86 attempted pairs, 69 usable, 9 complete rows) tables. Only Golden Spiral was rerun in the revision.
+This regenerates the checker-specific inputs from the frozen lists, validates deck hashes and commander identity, reconstructs the current matrix and statistics, verifies all saved report files byte-for-byte, and runs the regression tests. Earlier observations and snapshots remain available as audit evidence, with their own separately verified reports.
 
-The following means and sample standard deviations use the **same nine checkers** on all six decks. Explicit ordinal ranges are represented by their midpoint for this descriptive calculation only.
+### Run a new live collection
 
-| Deck | Mean | SD | Status |
-| --- | ---: | ---: | --- |
-| Seedco | 3.89 | 0.33 | Active |
-| Telefon Sothera | 3.67 | 0.50 | Active |
-| Golden Spiral | 3.44 | 0.53 | Active |
-| Complex Industries | 2.89 | 0.96 | Active |
-| Universal Computer | 2.78 | 0.71 | Active |
-| Hyperdrive | 3.56 | 0.53 | Historical |
-
-### Golden Spiral revision: 2026-12-31
-
-Eight cards were exchanged. All nine comparable checker brackets were unchanged. The old and new means on that same panel are both 3.44 (sample SD 0.53). MTG Insider did not return a fresh result, so the ten-checker means in the original report are not directly comparable to the nine-checker means above. See [revision notes and exact card changes](evidence/revision_2026-12-31/revision_notes.md), [new observations](evidence/revision_2026-12-31/observations.csv), and [current manifest](evidence/decks_current.csv).
-
-## 2. Recollect a small sample using current tools
-
-The archived outcomes were transcribed from reviewed live browser results collected in 2026, with some earlier observations retained. This is an independent *new* experiment, not a promise that live web services will return the historical numbers. Tool definitions, form controls, rules, data, and scoring may have changed.
-
-Select a public deck and review the generated inputs. Here we use archived Universal Computer (Arcum Dagsson) and three different input methods. The [tool guide](TOOLS.md) links all ten common checkers and documents a manual alternative.
+The archived values are reviewed observations, not a guarantee of today's provider results. Provider rules, data, models and interface selectors may change. Use the [current manifest](evidence/decks_current.csv) or supply a new manifest with explicit commander metadata.
 
 ```sh
 cd evidence
 python3 collection.py prepare --manifest decks_current.csv --out prepared-example
-# Inspect prepared-example/universal-computer/deck.json and payloads/*.json.
+# Inspect the deck.json and payloads/*.json files for every deck.
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install playwright
 python -m playwright install chromium
-# Explicit opt-in: this sends the selected public decklist to these services.
+# Explicit opt-in: sends the selected public lists to third parties.
 python collection.py run --prepared prepared-example --out capture-example \
-  --decks universal-computer --tools edhpower podbalance brackcheck \
+  --tools edhpower podbalance draftsim edhcheck arcane_tutor \
   --submit --wait-seconds 45
 python report.py review --prepared prepared-example --results capture-example --out reviewed-example.csv
 ```
 
-Open each receipt and its captured visible text. Manually fill the review CSV: observed commander, card count where reported, bracket min/max, separate floor, native power score and unit, and status. Only mark a result `valid` after verifying identity and completeness. Record partial results, wrong commanders, access restrictions, failures and ambiguous results without treating them as zeros. Do not circumvent a service's limits or account requirements.
+Review captured visible text and the result URL. Record the observed commander, card count where reported, actual bracket or range, separate rules floor, native score/unit, and a status. Mark a result `valid` only after checking identity and completeness. Preserve wrong-commander, partial, floor-only, error and no-result records; do not treat them as zero. If a checker displays a floor only, keep it in that field and record `floor_only`.
 
 ```sh
-# After manual review:
 python report.py matrix --prepared prepared-example --observations reviewed-example.csv --out report-example
 python additions/rankings.py --ratings report-example/ratings.csv --out report-example/rankings.csv --inactive Hyperdrive
+python current/floor_table.py --observations reviewed-example.csv --ratings report-example/ratings.csv --out report-example/floor_scores.csv
 ```
 
-The Playwright adapters are **portable, unverified end-to-end** against the live services. Original observations were collected by a separate browser process and manually reviewed. If selectors fail, use the site manually with the frozen input and log the actual result; do not invent ratings. If no matched checker or only one rating is available, an undefined mean/SD remains blank. Source-URL tools (e.g. CommanderSalt) can silently import a revised list, so require `--allow-live-url` and separately verify it is the same deck revision; do not include such results otherwise.
+The [tool guide](TOOLS.md) documents input formats and manual alternatives. The portable Playwright adapters are not all verified end-to-end against the live sites; results here were collected through a separately reviewed browser workflow. Use only public authorized lists, stop on access restrictions or rate limits, and log failures without guessing scores. Mutable source-URL tools require `--allow-live-url` and separate verification of the imported deck revision. Moxfield exports are acquired manually.
 
-For new decks, adjust the manifest (see [decks_current_active.csv](evidence/decks_current_active.csv)), include explicit commander names, and rerun preparation to create a fresh content-addressed snapshot. Moxfield exports must be acquired manually. Prefer public authorized lists only.
+## Evidence and code
 
-## 3. Inspect the evidence
+- [Deck manifest and source links](evidence/decks_current.csv), [active roster](evidence/decks_current_active.csv), and frozen lists.
+- [Long-form observations](evidence/current/observations.csv): deck hashes, commander validation, ranges, floors, native scores, review notes and source URLs.
+- [Current report](evidence/current/report/REPORT.md) and [collection protocol](evidence/current/collection_protocol.md).
+- [Tool registry](evidence/registry.csv), [frozen example inputs](evidence/samples/universal-computer), [collector](evidence/collection.py), [matrix builder](evidence/report.py), [summary statistics](evidence/additions/rankings.py), [calibration sketch](evidence/calibrate.py), and [PDF source](build_report.py).
+- [Historical evidence](evidence): retained deck snapshots and observations. Generate unbundled prepared inputs from the corresponding manifests.
 
-- [Current 86 observations](evidence/revision_2026-12-31/combined_observations.csv) and [current report](evidence/revision_2026-12-31/report/REPORT.md), [status matrix](evidence/revision_2026-12-31/report/status_matrix.csv), [power scores](evidence/revision_2026-12-31/report/power_scores.csv).
-- [Original 88 observations](evidence/additions/combined_observations.csv): long-form source URLs, deck SHA-256, commander validation, reported ranges and native scores.
-- [Archived six-deck report](evidence/additions/report/REPORT.md), [status matrix](evidence/additions/report/status_matrix.csv) and [power scores](evidence/additions/report/power_scores.csv).
-- [Current deck versions with source links](evidence/decks_current.csv); [original versions](evidence/decks_all.csv); [four original decklists](evidence/baseline/decklists) and [two additions](evidence/additions/decklists).
-- [Original four-deck regression](evidence/regression) and [additions notes](evidence/ADDITIONS.md). The previous v4/v5 documentation describes generated `prepared_*` directories; these are intentionally not duplicated here. Generate them using the corresponding manifests: `decks_all.csv`, `baseline/decks.csv`, and `additions/decks.csv`.
-- [Registry](evidence/registry.csv), [collector](evidence/collection.py), [matrix builder](evidence/report.py), [summary statistics](evidence/additions/rankings.py), [calibration sketch](evidence/calibrate.py), and [report source](build_report.py). PDF generation additionally requires ReportLab and the DejaVu fonts (see paths in the source).
+## Proposed standard and limits
 
-## Limits and proposed next experiment
+Curate a representative, versioned reference library; measure outcomes in randomized four-player pods with a consistent game protocol; use checker scores, combo and turn-clock features as predictive evidence; then calibrate posterior performance percentiles to a fixed bracket scale. A Gaussian-percentile mapping is a design convention, not an assumption that raw win rates are normally distributed. A local store can compare its opt-in active-deck roster and observed performance against the fixed standard and invite players to fill underrepresented brackets without re-binning its own roster.
 
-The sample is tiny, correlated, and selected by one deck builder. Averaged ordinal checkers are descriptions of algorithm disagreement, **not a verified power scale**, and the SD is cross-checker disagreement, not uncertainty about true win probability. The underlying web implementations, raw historic browser DOM snapshots, and the actual multiplayer win/loss data are not included. To test predictive validity, collect randomized four-player outcomes with an explicit matchup, pilot, seat, mulligan and draw policy; then calibrate held-out predictions against a versioned reference library. The proposal's normal-percentile cutoffs and cost estimates are design assumptions, not empirical findings.
-
-This is a ChatGPT-assisted provisional research artifact; no official Wizards of the Coast affiliation, endorsement, or independent peer review is claimed.
+The small, single-owner deck sample and correlated ordinal algorithms cannot establish predictive validity. No multiplayer outcomes or independently validated simulations were collected. Underlying provider implementations and historical raw browser snapshots are not included, and the planning estimates in the proposal are illustrative, not quotations. This ChatGPT-assisted research artifact claims no official Wizards of the Coast affiliation or endorsement.

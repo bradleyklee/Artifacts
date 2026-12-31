@@ -3,23 +3,23 @@ edhpower,EDH Power Level,https://edhpowerlevel.com/,url_encoded,encoded,four_dec
 scrycheck,ScryCheck,https://scrycheck.com/,headed,paste_tab,baseline_valid,Prior URL analysis; raw paste form inspected
 salt,CommanderSalt,https://commandersalt.com/,source_url,url,baseline_valid,Live Moxfield URL only; mutable source opt-in
 arcmind,ArcMind,https://arcmind.cards/,headed,paste,baseline_valid,Score bracket distinct from restriction bracket
-edhcheck,EDHcheck,https://edhcheck.com/,commander_first,paste,baseline_partial,Two prior attempts yielded no result
+edhcheck,EDHcheck,https://edhcheck.com/,commander_first,paste,five_deck_success,"Commander-first raw list; confirm result commander, 100 cards, WotC bracket and separate power"
 ratemydecks,RateMyDecks,https://ratemydecks.com/en,headed,paste,baseline_wrong_commander,Three of four prior results misidentified commander
 podbalance,PodBalance,https://podbalance.gg/bracket-check,split,paste,four_deck_success,Calibration includes public self-labelled decks and precons
 powermeter,Commander Power Meter,https://commanderpowermeter.com/analyze,slash_headed,paste,four_deck_success,Score and component ratings
 brackcheck,BrackCheck,https://brackcheck.com/,slash_headed,paste_tab,three_deck_success_golden_timeout,Opening hand simulation and estimated win window
-mtginsider,MTG Insider,https://mtginsider.com/commander-bracket-calculator/,slash_headed,paste,four_deck_success,Optional questions left unanswered
+mtginsider,MTG Insider,https://mtginsider.com/commander-bracket-calculator/,slash_headed,paste,six_deck_success,Commander/Deck or slash-headed list; optional questions left unanswered
 goodbuddies,Good Buddies,https://goodbuddiesgames.com/checker/,split,paste,four_deck_success,Range and preliminary strength separate
 scrollvault,ScrollVault,https://scrollvault.net/tools/commander-bracket/,split,paste,four_deck_success,Reference cohort and published validation
 playgroup,Playgroup,https://playgroup.gg/commander/bracket-calculator,tagged,paste,four_deck_partial_combo_unavailable,Combo detection unavailable in observed run
-draftsim,Draftsim,https://draftsim.com/edh-power-level/,slash_headed,paste,no_result,Form accepted input but result not observed
+draftsim,Draftsim,https://draftsim.com/edh-power-level/,headed,paste,six_deck_success,Commander and Deck headers; count returned table quantities; native old /10 estimate
 managrove,Mana Grove,https://themanagrove.com/tools/bracket-checker,headed,manual,blocked,Security verification; do not bypass
 deckcheck,DeckCheck,https://deckcheck.co/,headed,manual,discovered,Account or credits; documented API https://deckcheck.co/docs/api
 arcane_foundry,Arcane Foundry,https://arcanefoundry.io/commander-power-level-calculator,headed,manual,discovered,Account; claims simulations
-arcane_tutor,Arcane Tutor,https://arcanetutor.com/edh-power-level-calculator,headed,manual,navigation_timeout,Input unverified
+arcane_tutor,Arcane Tutor,https://arcanetutor.com/edh-power-level-calculator,headed,paste,four_deck_success,Use existing-list Score deck; verify identity and 99-card mainboard; no deck generation
 edhoptimizer,EDH Optimizer,https://edhoptimizer.com/,slash_headed,paste_tab,four_deck_success,List button and Deck list textbox; rule bracket and component metrics
 deckflow,DeckFlow,https://www.deckflow.gg/bracket,source_url,manual,discovered,URL or extension workflow; input unverified
 iluro,Iluro/RivalClub,https://www.ilurostudios.com/en/bracket-calculator/,split,paste,four_deck_partial_external_analysis_error,Separate commander; provisional estimate retained but full analysis failed
-manaforge,Manaforge,https://manaforge.site/,headed,manual,discovered,Deckbuilder; input unverified
+manaforge,Manaforge,https://manaforge.site/,headed,manual,five_deck_floor_only,Import existing deck; confirm 100 cards; auto floor distinct from rating; keep separate
 spellbook,Commander Spellbook,https://commanderspellbook.com/find-my-combos/,split,manual,component_only,Combo evidence not overall bracket prediction
 moxfield,Moxfield,https://moxfield.com/,source_url,manual,host_native,Native displayed bracket; not a validated independent predictor

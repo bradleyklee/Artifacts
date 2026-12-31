@@ -35,7 +35,7 @@ def normalize(text, commanders=()):
         name=re.sub(r"\s+\([A-Za-z0-9]{2,8}\)\s+[A-Za-z0-9★☆-]+$","",name).strip()
         if not name: raise ValueError(f"Missing card name: {raw}")
         # Verified Moxfield alternate-title aliases, not fuzzy substitutions.
-        name={"Shantotto's Coercion":"Diabolic Intent","Vana'diel Adventurers":"Laboratory Maniac"}.get(name,name)
+        name={"Shantotto's Coercion":"Diabolic Intent","Vana'diel Adventurers":"Laboratory Maniac","Wild Rose Rebellion":"Counterspell"}.get(name,name)
         target="commander" if is_commander else section
         sections[target][name]+=n
         if is_commander: tagged.append(name)
@@ -99,6 +99,7 @@ FORMS={
 "scrollvault": ("Decklist","Analyze deck",None,"Commander required for a pasted list"),
 "playgroup": ("Paste your decklist or deck link","Estimate my bracket",None,None),
 "draftsim": ("Paste a decklist, or load a precon","Analyze deck",None,None),
+"arcane_tutor": ("Decklist, deck link or idea","Score deck",None,None),
 "edhoptimizer": ("^Deck list$","Analyze my deck for free","List",None),
 "iluro": ("^Decklist$","Calculate bracket",None,"^Commander Optional"),
 }
@@ -141,6 +142,9 @@ def capture(page,tool,d,payload,wait_seconds):
         else:
             textbox(page,field).fill(payload.get("text",payload.get("url","")))
         if cmd: textbox(page,cmd).fill(payload["commander_field"])
+        if tool=="arcane_tutor":
+            # The launcher changes from Build and score to Score deck after a list is recognized.
+            page.get_by_role("button",name="Score deck",exact=True).wait_for(state="visible",timeout=15000)
         button(page,submit).click()
     # Capture not automatically score: the result may be an error or the input form.
     page.wait_for_timeout(wait_seconds*1000)

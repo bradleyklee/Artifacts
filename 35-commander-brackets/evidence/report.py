@@ -19,6 +19,9 @@ def validate(r,d):
     if r['deck_sha256']!=d['deck_sha256']: raise ValueError(f"Stale deck hash: {r['tool']}/{d['id']}")
     expected=' | '.join(d['commanders'])
     if r['expected_commander']!=expected: raise ValueError(f"Expected commander mismatch: {r['tool']}/{d['id']}")
+    if r['status']=='floor_only':
+        if r['observed_commander']!=expected or (r['card_count'] and int(r['card_count'])!=100): raise ValueError(f"Incorrect floor result identity: {r['tool']}/{d['id']}")
+        if not 1<=int(r['floor_reported'])<=5: raise ValueError('Invalid floor')
     if r['status']=='valid':
         if r['observed_commander']!=expected: raise ValueError(f"Incorrect result commander: {r['tool']}/{d['id']}")
         if r['card_count'] and int(r['card_count'])!=100: raise ValueError(f"Incorrect result card count: {r['tool']}/{d['id']}")

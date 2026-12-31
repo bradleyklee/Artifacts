@@ -44,6 +44,12 @@ class Tests(unittest.TestCase):
             counts,stats,complete=matrix(prepared,"regression/observations.csv",Path(td)/"matrix")
             self.assertEqual(stats["valid"],46)
             self.assertEqual(complete,10)
+    def test_floor_gate(self):
+        d={"id":"x","deck_sha256":"hash","commanders":["Arcum Dagsson"]}
+        r={"tool":"manaforge","deck_sha256":"hash","expected_commander":"Arcum Dagsson","observed_commander":"Arcum Dagsson","card_count":"100","status":"floor_only","floor_reported":"3"}
+        validate(r,d)
+        for bad in ({"observed_commander":"Other"},{"card_count":"99"},{"floor_reported":"6"}):
+            with self.assertRaises(ValueError):validate(r|bad,d)
     def test_adapter_coverage(self):
         self.assertEqual(set(FORMS),{k for k,v in REG.items() if v["adapter"] in ("paste","paste_tab","url")})
     def test_reference(self):
