@@ -1,0 +1,81 @@
+1 Arcum Dagsson
+20 Island
+1 Arcane Signet
+1 Crashing Drawbridge
+1 Corridor Monitor
+1 Swan Song
+1 Arcane Denial
+1 Brainstorm
+1 Counterspell
+1 Darksteel Citadel
+1 Dispel
+1 Elixir of Immortality
+1 Lightning Greaves
+1 Mishra's Factory
+1 Myr Retriever
+1 Ornithopter
+1 Palladium Myr
+1 Phyrexian Metamorph
+1 Sol Ring
+1 Snap
+1 Trinket Mage
+1 Dramatic Reversal
+1 Spell Pierce
+1 Walking Ballista
+1 Fellwar Stone
+1 Basalt Monolith
+1 Everflowing Chalice
+1 Swiftfoot Boots
+1 Retrofitter Foundry
+1 Clock of Omens
+1 Grinding Station
+1 Staff of Domination
+1 Minamo, School at Water's Edge
+1 Shield Sphere
+1 Etherium Sculptor
+1 Thousand-Year Elixir
+1 Blinkmoth Nexus
+1 Memnite
+1 Seat of the Synod
+1 Silver Myr
+1 Redirect
+1 Voltaic Key
+1 Citanul Flute
+1 Sculpting Steel
+1 Fabricate
+1 Saprazzan Skerry
+1 Manakin
+1 Phyrexian Walker
+1 Spellskite
+1 Ponder
+1 Springleaf Drum
+1 Sky Diamond
+1 Jeweled Amulet
+1 Hangarback Walker
+1 Pongify
+1 Voltaic Servant
+1 Campus Guide
+1 Suspend
+1 Liquimetal Torque
+1 Thought Monitor
+1 Ornithopter of Paradise
+1 An Offer You Can't Refuse
+1 Shore Up
+1 Mishra's Foundry
+1 Machine God's Effigy
+1 Combat Courier
+1 Mirrex
+1 The Mycosynth Gardens
+1 Encroaching Mycosynth
+1 Myr Convert
+1 Runaway Boulder
+1 Tomb Trawler
+1 Simulacrum Synthesizer
+1 Hydroelectric Specimen // Hydroelectric Laboratory
+1 Into the Flood Maw
+1 Repurposing Bay
+1 Magic Damper
+1 The Eternity Elevator
+1 Cryogen Relic
+1 Steelswarm Operator
+1 Octopus Form

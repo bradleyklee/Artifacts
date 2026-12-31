@@ -1,0 +1,10 @@
+tool,deck,commander,card_count,bracket_min,bracket_max,estimate,status,source,notes
+podbalance,Universal Computer,Arcum Dagsson,100,3,3,upper third,valid,https://podbalance.gg/bracket-check#result,Official minimum 1–2; estimated 3
+powermeter,Universal Computer,Arcum Dagsson,100,3,3,,valid,https://commanderpowermeter.com/analyze,Archetype Aggro/Beatdown; actual list is a combo deck
+brackcheck,Universal Computer,Arcum Dagsson,100,2,2,,valid,https://brackcheck.com/deck,Estimated win window 5–6; no restriction detected
+mtginsider,Universal Computer,Arcum Dagsson,100,2,2,,valid,https://mtginsider.com/commander-bracket-calculator/,Optional questions unanswered; zero possible combos
+goodbuddies,Universal Computer,Arcum Dagsson,100,1,2,band,valid,https://goodbuddiesgames.com/checker/r/auo6zvy5y9/,Optimized preliminary; ignores actual synergy and true combo speed
+scrollvault,Universal Computer,Arcum Dagsson,100,2,3,leans 2,valid,https://scrollvault.net/tools/commander-bracket/,Engine v424; no dedicated combo kill identified
+playgroup,Universal Computer,Arcum Dagsson,,1,2,rough band,partial,https://playgroup.gg/commander/bracket-calculator,Combo detection unavailable; excluded from valid estimates
+draftsim,Universal Computer,Arcum Dagsson,,,,,no_result,https://draftsim.com/edh-power-level/,No output observed after submit
+managrove,Universal Computer,Arcum Dagsson,,,,,blocked,https://themanagrove.com/tools/bracket-checker,Security verification did not complete

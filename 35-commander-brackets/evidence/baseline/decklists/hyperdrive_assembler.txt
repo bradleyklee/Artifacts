@@ -1,0 +1,93 @@
+1 Inspirit, Flagship Vessel
+4 Island
+3 Mountain
+3 Plains
+1 Temple of Enlightenment
+1 Arcane Signet
+1 Command Tower
+1 Emry, Lurker of the Loch
+1 Swan Song
+1 Ancient Den
+1 Chaos Warp
+1 Elixir of Immortality
+1 Evolving Wilds
+1 Great Furnace
+1 Phyrexian Metamorph
+1 Propaganda
+1 Sol Ring
+1 Swords to Plowshares
+1 Temple of Epiphany
+1 Steel Overseer
+1 Astral Cornucopia
+1 Buried Ruin
+1 Exotic Orchard
+1 Tezzeret's Gambit
+1 Mystic Monastery
+1 Adarkar Wastes
+1 Shivan Reef
+1 Skycloud Expanse
+1 Energy Chamber
+1 Pentad Prism
+1 Etherium Sculptor
+1 Sharding Sphinx
+1 Animation Module
+1 Fumigate
+1 Spire of Industry
+1 Trophy Mage
+1 Cascade Bluffs
+1 Rugged Prairie
+1 Battlefield Forge
+1 Dispatch
+1 Seat of the Synod
+1 Talisman of Progress
+1 Lux Cannon
+1 Voltaic Key
+1 Coretapper
+1 Reshape
+1 Magistrate's Scepter
+1 Karn's Bastion
+1 Tribute Mage
+1 Hangarback Walker
+1 Jhoira, Weatherlight Captain
+1 Clifftop Retreat
+1 Sulfur Falls
+1 Power Conduit
+1 Alibou, Ancient Witness
+1 Razortide Bridge
+1 Rustvale Bridge
+1 Silverbluff Bridge
+1 Memory Deluge
+1 Enthusiastic Mechanaut
+1 Gavel of the Righteous
+1 The Mycosynth Gardens
+1 Lux Artillery
+1 Chrome Host Seedshark
+1 Fabrication Foundry
+1 Ripples of Potential
+1 Repurposing Bay
+1 Mendicant Core, Guidelight
+1 Kilo, Apogee Mind
+1 Sami, Ship's Engineer
+1 Emissary Escort
+1 Weapons Manufacturing
+1 Weftstalker Ardent
+1 Consult the Star Charts
+1 Warmaker Gunship
+1 Starport Security
+1 Depthshaker Titan
+1 Long-Range Sensor
+1 Insight Engine
+1 Surge Conductor
+1 Radiant Summit
+1 Uthros Research Craft
+1 Weftwalking
+1 Pinnacle Emissary
+1 Desculpting Blast
+1 Devastating Onslaught
+1 Mechan Assembler
+1 Mm'menon, Uthros Exile
+1 Scour for Scrap
+1 Nanoform Sentinel
+1 Slagdrill Scrapper
+1 Thought Monitor
+1 Organic Extinction

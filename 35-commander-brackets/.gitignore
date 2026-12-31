@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+replay/
+prepared-example/
+capture-example/
+reviewed-example.csv
+report-example/

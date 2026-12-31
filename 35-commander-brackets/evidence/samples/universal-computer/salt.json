@@ -1,0 +1,9 @@
+{
+  "payload": {
+    "url": "https://moxfield.com/decks/fuKJqTG5Kk-f6yljOOy9rA"
+  },
+  "payload_sha256": "c21ef2adc99607d932526f503cde5377e08e98cb838df2a25c5567e129806eea",
+  "deck_sha256": "7eb319249076eff39f821504c55cb48c6d60ae5f476c654162bcb381c50802bd",
+  "tool": "salt",
+  "format": "source_url"
+}

@@ -1,0 +1,9 @@
+{
+  "payload": {
+    "text": "// Commander\n1 Arcum Dagsson\n\n// Deck\n1 An Offer You Can't Refuse\n1 Arcane Denial\n1 Arcane Signet\n1 Basalt Monolith\n1 Blinkmoth Nexus\n1 Brainstorm\n1 Campus Guide\n1 Citanul Flute\n1 Clock of Omens\n1 Combat Courier\n1 Corridor Monitor\n1 Counterspell\n1 Crashing Drawbridge\n1 Cryogen Relic\n1 Darksteel Citadel\n1 Dispel\n1 Dramatic Reversal\n1 Elixir of Immortality\n1 Encroaching Mycosynth\n1 Etherium Sculptor\n1 Everflowing Chalice\n1 Fabricate\n1 Fellwar Stone\n1 Grinding Station\n1 Hangarback Walker\n1 Hydroelectric Specimen // Hydroelectric Laboratory\n1 Into the Flood Maw\n20 Island\n1 Jeweled Amulet\n1 Lightning Greaves\n1 Liquimetal Torque\n1 Machine God's Effigy\n1 Magic Damper\n1 Manakin\n1 Memnite\n1 Minamo, School at Water's Edge\n1 Mirrex\n1 Mishra's Factory\n1 Mishra's Foundry\n1 Myr Convert\n1 Myr Retriever\n1 Octopus Form\n1 Ornithopter\n1 Ornithopter of Paradise\n1 Palladium Myr\n1 Phyrexian Metamorph\n1 Phyrexian Walker\n1 Ponder\n1 Pongify\n1 Redirect\n1 Repurposing Bay\n1 Retrofitter Foundry\n1 Runaway Boulder\n1 Saprazzan Skerry\n1 Sculpting Steel\n1 Seat of the Synod\n1 Shield Sphere\n1 Shore Up\n1 Silver Myr\n1 Simulacrum Synthesizer\n1 Sky Diamond\n1 Snap\n1 Sol Ring\n1 Spell Pierce\n1 Spellskite\n1 Springleaf Drum\n1 Staff of Domination\n1 Steelswarm Operator\n1 Suspend\n1 Swan Song\n1 Swiftfoot Boots\n1 The Eternity Elevator\n1 The Mycosynth Gardens\n1 Thought Monitor\n1 Thousand-Year Elixir\n1 Tomb Trawler\n1 Trinket Mage\n1 Voltaic Key\n1 Voltaic Servant\n1 Walking Ballista"
+  },
+  "payload_sha256": "64edac4fe35ba8a3f29db885cd0e36b792cf430168a38512a6e71517497faabf",
+  "deck_sha256": "7eb319249076eff39f821504c55cb48c6d60ae5f476c654162bcb381c50802bd",
+  "tool": "powermeter",
+  "format": "slash_headed"
+}

@@ -1,0 +1,25 @@
+checker,deck,power,bracket,marker_min,status,observed_commander,notes,source
+EDH Power Level,Seedco,7.64,4,4,valid,"Hearthhull, the Worldseed","689/1000; tipping point 3; efficiency 7.39; playability 65.9%",https://edhpowerlevel.com/
+EDH Power Level,Universal Computer,7.57,3,1,valid,Arcum Dagsson,"674/1000; tipping point 2; efficiency 9.38; playability 78.0%",https://edhpowerlevel.com/
+EDH Power Level,Golden Spiral,7.50,3,3,valid,Infinite Guideline Station,"659/1000; tipping point 3; efficiency 7.72; playability 74.3%",https://edhpowerlevel.com/
+EDH Power Level,Hyperdrive,6.85,3,1,valid,"Inspirit, Flagship Vessel","546/1000; tipping point 3; efficiency 7.22; playability 71.1%",https://edhpowerlevel.com/
+ScryCheck,Seedco,7.4,4,3,valid,"Hearthhull, the Worldseed","±0.3 reported; 2 GC; 10 combos; speed 76 consistency 95 interaction 53 mana 85 threat 95; typical T7 best T6",https://scrycheck.com/deck/art-f72a320a4994b8b1e7f1c0f1
+ScryCheck,Universal Computer,5.4,3,,valid,Arcum Dagsson,"±0.4 reported; 0 GC; 2 combos; speed 89 consistency 70 interaction 83 mana 66 threat 83; typical T6 best T5",https://scrycheck.com/deck/art-b0c497a1b7792cb82eee3508
+ScryCheck,Golden Spiral,6.9,4,3,valid,Infinite Guideline Station,"±0.4 reported; 1 GC; 9 combos; speed 91 consistency 85 interaction 77 mana 87 threat 89; typical T6 best T5",https://scrycheck.com/deck/art-2c4ec70053cc05074d117721
+ScryCheck,Hyperdrive,5.9,4,4,valid,"Inspirit, Flagship Vessel","±0.3 reported; 0 GC; 3 combos; speed 66 consistency 88 interaction 55 mana 83 threat 90; typical T7 best T6",https://scrycheck.com/deck/art-c4b9d87c67ea06cb5a077ca5
+CommanderSalt,Seedco,6.3,4,,valid,"Hearthhull, the Worldseed",salt 89.0,https://commandersalt.com/details/deck/0e91593f4c51ac51d066be9ea957eeba
+CommanderSalt,Universal Computer,6.5,3,,valid,Arcum Dagsson,"Bracket 3*; salt 67.7; 1 combo line 2 wincons 2 total; commander T2",https://commandersalt.com/details/deck/161a54de3be92a8b3f1ba59a7e3ade0b
+CommanderSalt,Golden Spiral,6.4,3,,valid,Infinite Guideline Station,salt 94.5,https://commandersalt.com/details/deck/e7db7b92be800efe57a1febefa642d13
+CommanderSalt,Hyperdrive,6.4,3,,valid,"Inspirit, Flagship Vessel",salt 129.0,https://commandersalt.com/details/deck/af322761f350fb8d8252551f8fd26a8d
+ArcMind,Seedco,7.8,4,4,valid,"Hearthhull, the Worldseed",score bracket 4 restriction 4,https://arcmind.cards/analysis?d=458dd0dc2f95
+ArcMind,Universal Computer,8.1,4,1,valid,Arcum Dagsson,"score bracket 4 restriction 1; speed 8.4 consistency 6.2 interaction 6.8 resilience 6.4 wincon 8.4",https://arcmind.cards/analysis?d=e80fe1a27664
+ArcMind,Golden Spiral,8.8,4,3,valid,Infinite Guideline Station,score bracket 4 restriction 3,https://arcmind.cards/analysis?d=fa1334c4cf16
+ArcMind,Hyperdrive,7.4,3,1,valid,"Inspirit, Flagship Vessel",score bracket 3 restriction 1,https://arcmind.cards/analysis?d=81316722cb69
+EDHcheck,Seedco,7.7,3,3,valid,"Hearthhull, the Worldseed","2 GC; 13 combos; speed 7.9 consistency 7.1; warns power at B4",https://edhcheck.com/
+EDHcheck,Universal Computer,6.1,2,2,valid,Arcum Dagsson,"2 combos; speed 7.1 consistency 6.9; 4 tutors; 27.1% ramp",https://edhcheck.com/
+EDHcheck,Golden Spiral,,,,no_result,,"Repeated raw list submit returned to form",https://edhcheck.com/
+EDHcheck,Hyperdrive,,,,no_result,,"Repeated raw list submit returned to form",https://edhcheck.com/
+RateMyDecks,Seedco,8,3,,wrong_commander,The Gitrog Monster,"Wrong commander on URL and explicit list",https://ratemydecks.com/en
+RateMyDecks,Universal Computer,7,2,,valid,Arcum Dagsson,"Explosive; 19 ramp; 7 draw; 13 removal; 4 tutors; 30 lands; MV 1.97; score clamped to bracket",https://ratemydecks.com/en
+RateMyDecks,Golden Spiral,8,3,,wrong_commander,Rhys the Redeemed,"Wrong commander on URL and explicit list",https://ratemydecks.com/en
+RateMyDecks,Hyperdrive,7,2,,wrong_commander,"Emry, Lurker of the Loch","Wrong commander on URL and explicit list",https://ratemydecks.com/en

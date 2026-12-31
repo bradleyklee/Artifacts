@@ -1,0 +1,15 @@
+test_adapter_coverage (test_collection.Tests.test_adapter_coverage) ... ok
+test_encoded_quantities (test_collection.Tests.test_encoded_quantities) ... ok
+test_export (test_collection.Tests.test_export) ... ok
+test_gaussian (test_collection.Tests.test_gaussian) ... ok
+test_matrix_gate (test_collection.Tests.test_matrix_gate) ... ok
+test_partners (test_collection.Tests.test_partners) ... ok
+test_prepare (test_collection.Tests.test_prepare) ... ok
+test_reference (test_collection.Tests.test_reference) ... ok
+test_reject (test_collection.Tests.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.021s
+
+OK
+1 accepted; 0 rejected

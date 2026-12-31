@@ -1,0 +1,7 @@
+deck,active,matched_n,matched_average,matched_sample_sd,all_n,all_average,all_sample_sd
+Seedco,True,9,3.8889,0.3333,12,3.8333,0.3892
+Telefon Sothera,True,9,3.6667,0.5000,12,3.5833,0.5149
+Golden Spiral,True,9,3.4444,0.5270,9,3.4444,0.5270
+Complex Industries,True,9,2.8889,0.9610,12,2.6667,0.9129
+Universal Computer,True,9,2.7778,0.7120,13,2.5385,0.6911
+Hyperdrive,False,9,3.5556,0.5270,11,3.3636,0.6742

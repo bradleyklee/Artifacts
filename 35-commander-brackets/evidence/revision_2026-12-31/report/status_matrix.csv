@@ -1,0 +1,18 @@
+checker,Seedco,Universal Computer,Golden Spiral,Hyperdrive,Complex Industries,Telefon Sothera
+EDH Power Level,valid,valid,valid,valid,valid,valid
+ScryCheck,valid,valid,valid,valid,valid,valid
+CommanderSalt,valid,valid,valid,valid,valid,valid
+ArcMind,valid,valid,valid,valid,valid,valid
+EDHcheck,valid,valid,error,no_result,no_result,no_result
+RateMyDecks,wrong_commander,valid,no_result,wrong_commander,valid,valid
+PodBalance,valid,valid,valid,valid,valid,valid
+Commander Power Meter,valid,valid,valid,valid,valid,valid
+BrackCheck,valid,valid,no_result,valid,valid,valid
+MTG Insider,valid,valid,no_result,valid,valid,valid
+Good Buddies,valid,valid,valid,valid,valid,valid
+ScrollVault,valid,valid,valid,valid,valid,valid
+Playgroup,partial,partial,not_attempted,partial,not_attempted,not_attempted
+Draftsim,not_attempted,no_result,not_attempted,not_attempted,not_attempted,not_attempted
+Mana Grove,not_attempted,blocked,not_attempted,not_attempted,not_attempted,not_attempted
+EDH Optimizer,valid,valid,valid,valid,valid,valid
+Iluro/RivalClub,partial,partial,not_attempted,partial,not_attempted,not_attempted

@@ -1,0 +1,34 @@
+tool,deck,commander,card_count,bracket_min,bracket_max,estimate,status,power_original,marker_min_original,source,notes
+edhpower,Seedco,"Hearthhull, the Worldseed",,4,4,,valid,7.64,4,https://edhpowerlevel.com/,689/1000; tipping point 3; efficiency 7.39; playability 65.9%
+edhpower,Universal Computer,Arcum Dagsson,,3,3,,valid,7.57,1,https://edhpowerlevel.com/,674/1000; tipping point 2; efficiency 9.38; playability 78.0%
+edhpower,Golden Spiral,Infinite Guideline Station,,3,3,,valid,7.50,3,https://edhpowerlevel.com/,659/1000; tipping point 3; efficiency 7.72; playability 74.3%
+edhpower,Hyperdrive,"Inspirit, Flagship Vessel",,3,3,,valid,6.85,1,https://edhpowerlevel.com/,546/1000; tipping point 3; efficiency 7.22; playability 71.1%
+scrycheck,Seedco,"Hearthhull, the Worldseed",,4,4,,valid,7.4,3,https://scrycheck.com/deck/art-f72a320a4994b8b1e7f1c0f1,±0.3 reported; 2 GC; 10 combos; speed 76 consistency 95 interaction 53 mana 85 threat 95; typical T7 best T6
+scrycheck,Universal Computer,Arcum Dagsson,,3,3,,valid,5.4,,https://scrycheck.com/deck/art-b0c497a1b7792cb82eee3508,±0.4 reported; 0 GC; 2 combos; speed 89 consistency 70 interaction 83 mana 66 threat 83; typical T6 best T5
+scrycheck,Golden Spiral,Infinite Guideline Station,,4,4,,valid,6.9,3,https://scrycheck.com/deck/art-2c4ec70053cc05074d117721,±0.4 reported; 1 GC; 9 combos; speed 91 consistency 85 interaction 77 mana 87 threat 89; typical T6 best T5
+scrycheck,Hyperdrive,"Inspirit, Flagship Vessel",,4,4,,valid,5.9,4,https://scrycheck.com/deck/art-c4b9d87c67ea06cb5a077ca5,±0.3 reported; 0 GC; 3 combos; speed 66 consistency 88 interaction 55 mana 83 threat 90; typical T7 best T6
+salt,Seedco,"Hearthhull, the Worldseed",,4,4,,valid,6.3,,https://commandersalt.com/details/deck/0e91593f4c51ac51d066be9ea957eeba,salt 89.0
+salt,Universal Computer,Arcum Dagsson,,3,3,,valid,6.5,,https://commandersalt.com/details/deck/161a54de3be92a8b3f1ba59a7e3ade0b,Bracket 3*; salt 67.7; 1 combo line 2 wincons 2 total; commander T2
+salt,Golden Spiral,Infinite Guideline Station,,3,3,,valid,6.4,,https://commandersalt.com/details/deck/e7db7b92be800efe57a1febefa642d13,salt 94.5
+salt,Hyperdrive,"Inspirit, Flagship Vessel",,3,3,,valid,6.4,,https://commandersalt.com/details/deck/af322761f350fb8d8252551f8fd26a8d,salt 129.0
+arcmind,Seedco,"Hearthhull, the Worldseed",,4,4,,valid,7.8,4,https://arcmind.cards/analysis?d=458dd0dc2f95,score bracket 4 restriction 4
+arcmind,Universal Computer,Arcum Dagsson,,4,4,,valid,8.1,1,https://arcmind.cards/analysis?d=e80fe1a27664,score bracket 4 restriction 1; speed 8.4 consistency 6.2 interaction 6.8 resilience 6.4 wincon 8.4
+arcmind,Golden Spiral,Infinite Guideline Station,,4,4,,valid,8.8,3,https://arcmind.cards/analysis?d=fa1334c4cf16,score bracket 4 restriction 3
+arcmind,Hyperdrive,"Inspirit, Flagship Vessel",,3,3,,valid,7.4,1,https://arcmind.cards/analysis?d=81316722cb69,score bracket 3 restriction 1
+edhcheck,Seedco,"Hearthhull, the Worldseed",,3,3,,valid,7.7,3,https://edhcheck.com/,2 GC; 13 combos; speed 7.9 consistency 7.1; warns power at B4
+edhcheck,Universal Computer,Arcum Dagsson,,2,2,,valid,6.1,2,https://edhcheck.com/,2 combos; speed 7.1 consistency 6.9; 4 tutors; 27.1% ramp
+edhcheck,Golden Spiral,,,,,,no_result,,,https://edhcheck.com/,Repeated raw list submit returned to form
+edhcheck,Hyperdrive,,,,,,no_result,,,https://edhcheck.com/,Repeated raw list submit returned to form
+ratemydecks,Seedco,The Gitrog Monster,,3,3,,wrong_commander,8,,https://ratemydecks.com/en,Wrong commander on URL and explicit list
+ratemydecks,Universal Computer,Arcum Dagsson,,2,2,,valid,7,,https://ratemydecks.com/en,Explosive; 19 ramp; 7 draw; 13 removal; 4 tutors; 30 lands; MV 1.97; score clamped to bracket
+ratemydecks,Golden Spiral,Rhys the Redeemed,,3,3,,wrong_commander,8,,https://ratemydecks.com/en,Wrong commander on URL and explicit list
+ratemydecks,Hyperdrive,"Emry, Lurker of the Loch",,2,2,,wrong_commander,7,,https://ratemydecks.com/en,Wrong commander on URL and explicit list
+podbalance,Universal Computer,Arcum Dagsson,100,3,3,upper third,valid,,,https://podbalance.gg/bracket-check#result,Official minimum 1–2; estimated 3
+powermeter,Universal Computer,Arcum Dagsson,100,3,3,,valid,,,https://commanderpowermeter.com/analyze,Archetype Aggro/Beatdown; actual list is a combo deck
+brackcheck,Universal Computer,Arcum Dagsson,100,2,2,,valid,,,https://brackcheck.com/deck,Estimated win window 5–6; no restriction detected
+mtginsider,Universal Computer,Arcum Dagsson,100,2,2,,valid,,,https://mtginsider.com/commander-bracket-calculator/,Optional questions unanswered; zero possible combos
+goodbuddies,Universal Computer,Arcum Dagsson,100,1,2,band,valid,,,https://goodbuddiesgames.com/checker/r/auo6zvy5y9/,Optimized preliminary; ignores actual synergy and true combo speed
+scrollvault,Universal Computer,Arcum Dagsson,100,2,3,leans 2,valid,,,https://scrollvault.net/tools/commander-bracket/,Engine v424; no dedicated combo kill identified
+playgroup,Universal Computer,Arcum Dagsson,,1,2,rough band,partial,,,https://playgroup.gg/commander/bracket-calculator,Combo detection unavailable; excluded from valid estimates
+draftsim,Universal Computer,Arcum Dagsson,,,,,no_result,,,https://draftsim.com/edh-power-level/,No output observed after submit
+managrove,Universal Computer,Arcum Dagsson,,,,,blocked,,,https://themanagrove.com/tools/bracket-checker,Security verification did not complete

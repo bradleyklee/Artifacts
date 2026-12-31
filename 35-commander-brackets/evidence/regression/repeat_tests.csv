@@ -1,0 +1,13 @@
+tool,deck,prior_bracket,repeat_bracket,prior_scalar,repeat_scalar,status,note
+edhpower,Seedco,4,4,7.64,7.64,matched,Expanded 100-line URL; matching commander; exact power score
+edhpower,Universal Computer,3,3,7.57,7.57,matched,Expanded 100-line URL; matching commander; exact power score
+edhpower,Golden Spiral,3,3,7.5,7.5,matched,Expanded 100-line URL; matching commander; exact power score
+edhpower,Hyperdrive,3,3,6.85,6.85,matched,Expanded 100-line URL; matching commander; exact power score
+podbalance,Universal Computer,3,3,7,7,matched,"upper third; same five axes: 61,29,96,73,22"
+powermeter,Universal Computer,3,3,48,48,matched,same Power Score; win speed 10/10
+mtginsider,Universal Computer,2,2,,,matched,zero possible combos again
+goodbuddies,Universal Computer,1–2,1–2,347.7,347.7,matched,same strength index and efficiency 8.47; new local result link
+scrollvault,Universal Computer,2–3,2–3,4.9,4.9,matched,leans 2; same uncertainty 0.6; first out T11
+playgroup,Universal Computer,1–2,1–2,,,partial,"combo service unavailable again; partial, not success"
+brackcheck,Golden Spiral,,,,,no_result,Second attempt also remained pending
+iluro,Universal Computer,2 provisional,2 provisional,,,partial,Retry using plain list plus separate commander; same external analysis error
